@@ -1,128 +1,179 @@
 ﻿using HarmonyLib;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using TaleWorlds.CampaignSystem;
-using TaleWorlds.CampaignSystem.CharacterDevelopment;
-using TaleWorlds.CampaignSystem.ComponentInterfaces;
-using TaleWorlds.CampaignSystem.GameComponents;
+using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.CampaignSystem.Party;
-using TaleWorlds.CampaignSystem.Party.PartyComponents;
+using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.Core;
-using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
 namespace AdjustableBandits
 {
 	internal static class HarmonyPatches
 	{
+		private const string HarmonyId = "sy.adjustablebandits";
+		private static readonly HashSet<MethodBase> PatchedSizeLimitMethods = new HashSet<MethodBase>();
+		private static Harmony harmony;
+
+		/// <summary>True when looter counts are scaled inside the game's own limit calculation.</summary>
+		internal static bool LooterLimitPatched { get; private set; }
+
 		public static void Initialize()
 		{
-			var harmony = new Harmony("sy.adjustablebandits");
-			var fillPartyStacks = FindFillPartyStacksMethod();
-			var partySizeLimit = AccessTools.Method(typeof(DefaultPartySizeLimitModel), "CalculateMobilePartyMemberSizeLimit");
-			var createBanditParty = AccessTools.Method(typeof(BanditPartyComponent), "CreateBanditParty");
-			var createLooterParty = AccessTools.Method(typeof(BanditPartyComponent), "CreateLooterParty");
-			var convertToBanditParty = AccessTools.Method(typeof(BanditPartyComponent), "ConvertPartyToBanditParty");
-			var convertToLooterParty = AccessTools.Method(typeof(BanditPartyComponent), "ConvertPartyToLooterParty");
+			if (harmony != null)
+				return;
+			harmony = new Harmony(HarmonyId);
 
-			TryPatch(harmony, fillPartyStacks, nameof(MobileParty_FillPartyStacks_Postfix));
-			TryPatch(harmony, partySizeLimit, nameof(DefaultPartySizeLimitModel_CalculateMobilePartyMemberSizeLimit_Postfix));
-			TryPatch(harmony, createBanditParty, nameof(BanditPartyComponent_CreateBanditParty_Postfix));
-			TryPatch(harmony, createLooterParty, nameof(BanditPartyComponent_CreateLooterParty_Postfix));
-			TryPatch(harmony, convertToBanditParty, nameof(BanditPartyComponent_ConvertPartyToBanditParty_Postfix));
-			TryPatch(harmony, convertToLooterParty, nameof(BanditPartyComponent_ConvertPartyToLooterParty_Postfix));
+			// Party size at spawn needs no patch: BanditPopulationBehavior listens to the game's own
+			// "party created" event. Deserters are the exception, because their troops are handed over after
+			// that event, so their roster is scaled on the way in.
+			TryPatch(AccessTools.Method(typeof(DesertersCampaignBehavior), "SpawnDesertersParty"), prefix: nameof(SpawnDesertersParty_Prefix));
+
+			// Looter count: the game takes the lower of a hideout-based limit and the model's cap. Scaling the
+			// combined result is the only way a multiplier has an effect whichever of the two is lower.
+			LooterLimitPatched = TryPatch(
+				AccessTools.Method(typeof(BanditSpawnCampaignBehavior), "GetCurrentLimitForLooters"),
+				postfix: nameof(GetCurrentLimitForLooters_Postfix));
 		}
 
-		private static void TryPatch(Harmony harmony, MethodInfo target, string postfixName)
+		/// <summary>
+		/// Patches the party size limit of whichever model is active in the running campaign. The outermost
+		/// implementation is patched, so the multiplier lands on top of the base game's and any overhaul's
+		/// own calculation exactly once.
+		/// </summary>
+		public static void PatchActiveSizeLimitModel()
 		{
+			try
+			{
+				if (harmony == null)
+					Initialize();
+
+				var model = Campaign.Current?.Models?.PartySizeLimitModel;
+				if (model == null)
+					return;
+
+				var method = model.GetType()
+					.GetMethods(BindingFlags.Public | BindingFlags.Instance)
+					.FirstOrDefault(m => m.Name == "GetPartyMemberSizeLimit" && m.ReturnType == typeof(ExplainedNumber));
+				if (method == null)
+				{
+					AdjustableBandits.LogError($"patch: '{model.GetType().FullName}' has no GetPartyMemberSizeLimit; the size limit multiplier is inactive.");
+					return;
+				}
+
+				// Harmony needs the method as declared on the type that implements it.
+				var parameterTypes = method.GetParameters().Select(p => p.ParameterType).ToArray();
+				var target = method.DeclaringType == null
+					? method
+					: (AccessTools.DeclaredMethod(method.DeclaringType, method.Name, parameterTypes) ?? method);
+
+				if (PatchedSizeLimitMethods.Contains(target))
+					return;
+				if (TryPatch(target, postfix: nameof(GetPartyMemberSizeLimit_Postfix)))
+				{
+					PatchedSizeLimitMethods.Add(target);
+					AdjustableBandits.LogInfo($"patch: size limit hooked on '{target.DeclaringType?.FullName}'.");
+				}
+			}
+			catch (Exception exc)
+			{
+				AdjustableBandits.LogError($"patch: size limit hook failed: {exc}");
+			}
+		}
+
+		private static bool TryPatch(MethodBase target, string prefix = null, string postfix = null)
+		{
+			var name = prefix ?? postfix;
 			if (target == null)
 			{
-				AdjustableBandits.LogError($"Adjustable Bandits: missing method for patch '{postfixName}'.");
-				return;
+				AdjustableBandits.LogError($"patch: game method for '{name}' was not found; that feature is inactive.");
+				return false;
 			}
 
 			try
 			{
-				harmony.Patch(target,
-					postfix: new HarmonyMethod(typeof(HarmonyPatches), postfixName));
+				harmony.Patch(
+					target,
+					prefix: prefix == null ? null : new HarmonyMethod(typeof(HarmonyPatches), prefix),
+					postfix: postfix == null ? null : new HarmonyMethod(typeof(HarmonyPatches), postfix));
+				return true;
 			}
 			catch (Exception exc)
 			{
-				AdjustableBandits.LogError($"Adjustable Bandits: patch failed '{postfixName}': {exc}");
+				AdjustableBandits.LogError($"patch: '{name}' failed: {exc}");
+				return false;
 			}
 		}
 
-		private static MethodInfo FindFillPartyStacksMethod()
+		private static void SpawnDesertersParty_Prefix(TroopRoster troops)
 		{
-			var names = new[]
+			try
 			{
-				"FillPartyStacks",
-				"FillPartyStack",
-				"FillPartyRoster",
-				"FillParty"
-			};
-
-			var type = typeof(MobileParty);
-			foreach (var name in names)
-			{
-				var method = AccessTools.Method(type, name);
-				if (method != null)
-					return method;
+				if (troops == null)
+					return;
+				var deserters = Clan.BanditFactions.FirstOrDefault(c => c.StringId == "deserters");
+				var tuning = BanditClans.GetTuning(deserters);
+				if (tuning.Group == BanditGroup.None)
+					return;
+				PartyScaling.ScaleRoster(troops, tuning.SizeMultiplier);
 			}
-
-			var baseType = type.BaseType;
-			while (baseType != null)
+			catch (Exception exc)
 			{
-				foreach (var name in names)
-				{
-					var method = AccessTools.Method(baseType, name);
-					if (method != null)
-						return method;
-				}
-				baseType = baseType.BaseType;
-			}
-
-			return null;
-		}
-
-		private static void MobileParty_FillPartyStacks_Postfix(MobileParty __instance)
-		{
-			AdjustableBandits.ApplyPartySizeMultiplierOnce(__instance);
-		}
-
-		private static void DefaultPartySizeLimitModel_CalculateMobilePartyMemberSizeLimit_Postfix(ref ExplainedNumber __result, MobileParty party)
-		{
-			if (party.IsBandit)
-			{
-				const int baseLimit = 20;
-				var sizeLimit = AdjustableBandits.GetSettings().BanditPartySizeLimit;
-				if (sizeLimit > baseLimit)
-					__result.Add(sizeLimit - baseLimit, new TextObject("{=adjban_text_BanditBonus}Bandit Bonus"));
+				AdjustableBandits.LogError($"size: deserter multiplier failed: {exc}");
 			}
 		}
 
-		private static void BanditPartyComponent_CreateBanditParty_Postfix(MobileParty __result)
+		private static void GetCurrentLimitForLooters_Postfix(Clan clan, ref int __result)
 		{
-			AdjustableBandits.ApplyPartySizeMultiplierOnce(__result);
-			AdjustableBandits.EnforcePartyCountLimit(__result);
+			try
+			{
+				var tuning = BanditClans.GetTuning(clan);
+				if (tuning.Group == BanditGroup.Looters)
+					__result = AdjustableBanditsDensityModel.Scale(__result, tuning.CountMultiplier, 0);
+			}
+			catch (Exception exc)
+			{
+				AdjustableBandits.LogError($"count: looter limit failed: {exc}");
+			}
 		}
 
-		private static void BanditPartyComponent_CreateLooterParty_Postfix(MobileParty __result)
+		private static void GetPartyMemberSizeLimit_Postfix(PartyBase __0, ref ExplainedNumber __result)
 		{
-			AdjustableBandits.ApplyPartySizeMultiplierOnce(__result);
-			AdjustableBandits.EnforcePartyCountLimit(__result);
-		}
+			try
+			{
+				// Positional, because an overhaul's model may name the parameter differently.
+				var mobileParty = __0?.MobileParty;
+				if (mobileParty == null || !mobileParty.IsBandit)
+					return;
 
-		private static void BanditPartyComponent_ConvertPartyToBanditParty_Postfix(MobileParty mobileParty)
-		{
-			AdjustableBandits.ApplyPartySizeMultiplierOnce(mobileParty);
-			AdjustableBandits.EnforcePartyCountLimit(mobileParty);
-		}
+				var tuning = BanditClans.GetTuning(BanditClans.GetClan(mobileParty));
+				if (tuning.Group == BanditGroup.None)
+					return;
 
-		private static void BanditPartyComponent_ConvertPartyToLooterParty_Postfix(MobileParty mobileParty)
-		{
-			AdjustableBandits.ApplyPartySizeMultiplierOnce(mobileParty);
-			AdjustableBandits.EnforcePartyCountLimit(mobileParty);
+				// A hard limit replaces whatever the game or overhaul calculated; the multiplier then
+				// applies to it the same way it applies to the game's own number.
+				if (tuning.SizeLimit > 0)
+					__result = new ExplainedNumber(tuning.SizeLimit, false, null);
+
+				var settings = AdjustableBandits.GetSettings();
+				var factor = settings.SizeLimitMultiplier;
+				if (float.IsNaN(factor) || factor <= 0f)
+					factor = 1f;
+
+				if (settings.SizeLimitFollowsPartySize && tuning.SizeMultiplier > 1f)
+					factor *= tuning.SizeMultiplier;
+
+				if (Math.Abs(factor - 1f) < 0.0005f)
+					return;
+				__result.AddFactor(factor - 1f, new TextObject("{=adjban_text_SizeLimitFactor}Adjustable Bandits"));
+			}
+			catch (Exception exc)
+			{
+				AdjustableBandits.LogError($"limit: size limit multiplier failed: {exc}");
+			}
 		}
 	}
 }

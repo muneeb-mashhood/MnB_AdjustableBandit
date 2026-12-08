@@ -6,120 +6,99 @@
 		<tag language="Deutsch" />
 	</tags>
 	<strings>
-		<string id="adjban_group_Looters" text="PlÃƒÂ¼nderer" />
-		<string id="adjban_group_Bandits" text="Banditen" />
-		<string id="adjban_group_SeaRaidersCorsairs" text="SeerÃƒÂ¤uber &amp; Piraten" />
+		<string id="adjban_group_General" text="Allgemein" />
+		<string id="adjban_group_Looters" text="Plünderer" />
+		<string id="adjban_group_HideoutBandits" text="Banditen mit Verstecken" />
 		<string id="adjban_group_Deserters" text="Deserteure" />
-		<string id="adjban_group_Logs" text="Protokolle" />
-		<string id="adjban_name_BanditPartySizeMultiplier" text="Banditen TruppgrÃƒÂ¶ÃƒÅ¸en-Multiplikator" />
-		<string id="adjban_hint_BanditPartySizeMultiplier" text="Passt die GrÃƒÂ¶ÃƒÅ¸e aller Banditen Trupps an. Gilt nur fÃƒÂ¼r neu generierte Trupps. GroÃƒÅ¸e Trupps kÃƒÂ¶nnen negative Auswirkung auf die Spiel-Performance haben. [Standard: 1.00]" />
-		<string id="adjban_name_DesertBanditMultiplier" text="WÃƒÂ¼stenbanditen TruppgrÃƒÂ¶ÃƒÅ¸en-Multiplikator" />
-		<string id="adjban_hint_DesertBanditMultiplier" text="Skaliert die GrÃƒÂ¶ÃƒÅ¸e von WÃƒÂ¼stenbanditen-Trupps. Gilt fÃƒÂ¼r neu erzeugte Trupps. [Standard: 0.60]" />
-		<string id="adjban_name_SteppeBanditMultiplier" text="Steppenbanditen TruppgrÃƒÂ¶ÃƒÅ¸en-Multiplikator" />
-		<string id="adjban_hint_SteppeBanditMultiplier" text="Skaliert die GrÃƒÂ¶ÃƒÅ¸e von Steppenbanditen-Trupps. Gilt fÃƒÂ¼r neu erzeugte Trupps. [Standard: 0.60]" />
-		<string id="adjban_name_ForestBanditMultiplier" text="Waldbanditen TruppgrÃƒÂ¶ÃƒÅ¸en-Multiplikator" />
-		<string id="adjban_hint_ForestBanditMultiplier" text="Skaliert die GrÃƒÂ¶ÃƒÅ¸e von Waldbanditen-Trupps. Gilt fÃƒÂ¼r neu erzeugte Trupps. [Standard: 0.60]" />
-		<string id="adjban_name_MountainBanditMultiplier" text="Gebirgsbanditen TruppgrÃƒÂ¶ÃƒÅ¸en-Multiplikator" />
-		<string id="adjban_hint_MountainBanditMultiplier" text="Skaliert die GrÃƒÂ¶ÃƒÅ¸e von Gebirgsbanditen-Trupps. Gilt fÃƒÂ¼r neu erzeugte Trupps. [Standard: 0.60]" />
-		<string id="adjban_name_LooterMultiplier" text="PlÃƒÂ¼nderer TruppgrÃƒÂ¶ÃƒÅ¸en-Multiplikator" />
-		<string id="adjban_hint_LooterMultiplier" text="Skaliert die GrÃƒÂ¶ÃƒÅ¸e von PlÃƒÂ¼nderer-Trupps. Gilt fÃƒÂ¼r neu erzeugte Trupps. [Standard: 2.00]" />
-		<string id="adjban_name_DeserterMultiplier" text="Deserteur TruppgrÃƒÂ¶ÃƒÅ¸en-Multiplikator" />
-		<string id="adjban_hint_DeserterMultiplier" text="Skaliert die GrÃƒÂ¶ÃƒÅ¸e von Deserteur-Trupps. Gilt fÃƒÂ¼r neu erzeugte Trupps. [Standard: 1.00]" />
-		<string id="adjban_name_SeaRaiderMultiplier" text="SeerÃƒÂ¤uber TruppgrÃƒÂ¶ÃƒÅ¸en-Multiplikator" />
-		<string id="adjban_hint_SeaRaiderMultiplier" text="Skaliert die GrÃƒÂ¶ÃƒÅ¸e von SeerÃƒÂ¤uber-Trupps. Gilt fÃƒÂ¼r neu erzeugte Trupps. [Standard: 0.60]" />
-		<string id="adjban_name_NorthernPirateMultiplier" text="NÃƒÂ¶rdliche Piraten TruppgrÃƒÂ¶ÃƒÅ¸en-Multiplikator" />
-		<string id="adjban_hint_NorthernPirateMultiplier" text="Skaliert die GrÃƒÂ¶ÃƒÅ¸e von nÃƒÂ¶rdlichen Piraten-Trupps. Gilt fÃƒÂ¼r neu erzeugte Trupps. [Standard: 0.60]" />
-		<string id="adjban_name_SouthernPirateMultiplier" text="SÃƒÂ¼dliche Piraten TruppgrÃƒÂ¶ÃƒÅ¸en-Multiplikator" />
-		<string id="adjban_hint_SouthernPirateMultiplier" text="Skaliert die GrÃƒÂ¶ÃƒÅ¸e von sÃƒÂ¼dlichen Piraten-Trupps. Gilt fÃƒÂ¼r neu erzeugte Trupps. [Standard: 0.60]" />
-		<string id="adjban_name_BanditPartySizeLimit" text="Banditen TruppgrÃƒÂ¶ÃƒÅ¸enlimit (beeinflusst Truppgeschwindigkeit)" />
-		<string id="adjban_hint_BanditPartySizeLimit" text="Banditen Truppen desertieren nicht, jedoch verringert sich die Geschwindigkeit der Truppe wenn sie ÃƒÂ¼ber dem Limit ist. Ein hÃƒÂ¶heres Limit erhÃƒÂ¶ht daher die Geschwindigkeit groÃƒÅ¸er Trupps. (Ein Trupp wird langsamer, wenn er mehr Truppen als das Limit hat.) Ãƒâ€žnderung wird erst nach erneutem Laden des Spielstands wirksam! [Standard: 20]" />
-		<string id="adjban_name_MaxNumLooterParties" text="Maximale Anzahl an PlÃƒÂ¼nderer Trupps" />
-		<string id="adjban_format_Parties" text="0 Trupps" />
-		<string id="adjban_hint_MaxNumLooterParties" text="Maximale Anzahl an PlÃƒÂ¼nderer Trupps auf der gesamten Weltkarte. [Standard: 150]" />
-		<string id="adjban_name_MinNumLooterParties" text="Minimale Anzahl an PlÃƒÂ¼nderer Trupps" />
-		<string id="adjban_hint_MinNumLooterParties" text="Sichert mindestens diese Anzahl an PlÃƒÂ¼nderer-Trupps auf der Weltkarte. [Standard: 150]" />
-		<string id="adjban_name_MaxNumDeserterParties" text="Maximale Anzahl an Deserteur Trupps" />
-		<string id="adjban_hint_MaxNumDeserterParties" text="Begrenzt die Gesamtzahl an Deserteur-Trupps auf der Weltkarte. [Standard: 30]" />
-		<string id="adjban_name_MinNumDeserterParties" text="Minimale Anzahl an Deserteur Trupps" />
-		<string id="adjban_hint_MinNumDeserterParties" text="Sichert mindestens diese Anzahl an Deserteur-Trupps auf der Weltkarte. [Standard: 150]" />
-		<string id="adjban_name_MaxNumBanditParties" text="Maximale Anzahl an Banditen Trupps (andere Banditen)" />
-		<string id="adjban_hint_MaxNumBanditParties" text="Begrenzt die Gesamtzahl an anderen Banditen-Trupps (ohne PlÃƒÂ¼nderer, SeerÃƒÂ¤uber und Piraten). [Standard: 5]" />
-		<string id="adjban_name_MaxNumDesertBanditParties" text="Maximale Anzahl an WÃƒÂ¼stenbanditen Trupps" />
-		<string id="adjban_hint_MaxNumDesertBanditParties" text="Begrenzt die Gesamtzahl an WÃƒÂ¼stenbanditen-Trupps auf der Weltkarte. [Standard: 5]" />
-		<string id="adjban_name_MinNumDesertBanditParties" text="Minimale Anzahl an WÃƒÂ¼stenbanditen Trupps" />
-		<string id="adjban_hint_MinNumDesertBanditParties" text="Sichert mindestens diese Anzahl an WÃƒÂ¼stenbanditen-Trupps auf der Weltkarte. [Standard: 150]" />
-		<string id="adjban_name_MaxNumSteppeBanditParties" text="Maximale Anzahl an Steppenbanditen Trupps" />
-		<string id="adjban_hint_MaxNumSteppeBanditParties" text="Begrenzt die Gesamtzahl an Steppenbanditen-Trupps auf der Weltkarte. [Standard: 5]" />
-		<string id="adjban_name_MinNumSteppeBanditParties" text="Minimale Anzahl an Steppenbanditen Trupps" />
-		<string id="adjban_hint_MinNumSteppeBanditParties" text="Sichert mindestens diese Anzahl an Steppenbanditen-Trupps auf der Weltkarte. [Standard: 150]" />
-		<string id="adjban_name_MaxNumForestBanditParties" text="Maximale Anzahl an Waldbanditen Trupps" />
-		<string id="adjban_hint_MaxNumForestBanditParties" text="Begrenzt die Gesamtzahl an Waldbanditen-Trupps auf der Weltkarte. [Standard: 5]" />
-		<string id="adjban_name_MinNumForestBanditParties" text="Minimale Anzahl an Waldbanditen Trupps" />
-		<string id="adjban_hint_MinNumForestBanditParties" text="Sichert mindestens diese Anzahl an Waldbanditen-Trupps auf der Weltkarte. [Standard: 150]" />
-		<string id="adjban_name_MaxNumMountainBanditParties" text="Maximale Anzahl an Gebirgsbanditen Trupps" />
-		<string id="adjban_hint_MaxNumMountainBanditParties" text="Begrenzt die Gesamtzahl an Gebirgsbanditen-Trupps auf der Weltkarte. [Standard: 5]" />
-		<string id="adjban_name_MinNumMountainBanditParties" text="Minimale Anzahl an Gebirgsbanditen Trupps" />
-		<string id="adjban_hint_MinNumMountainBanditParties" text="Sichert mindestens diese Anzahl an Gebirgsbanditen-Trupps auf der Weltkarte. [Standard: 150]" />
-		<string id="adjban_name_MaxNumSeaRaiderParties" text="Maximale Anzahl an SeerÃƒÂ¤uber Trupps" />
-		<string id="adjban_hint_MaxNumSeaRaiderParties" text="Begrenzt die Gesamtzahl an SeerÃƒÂ¤uber-Trupps auf der Weltkarte. [Standard: 5]" />
-		<string id="adjban_name_MinNumSeaRaiderParties" text="Minimale Anzahl an SeerÃƒÂ¤uber Trupps" />
-		<string id="adjban_hint_MinNumSeaRaiderParties" text="Sichert mindestens diese Anzahl an SeerÃƒÂ¤uber-Trupps auf der Weltkarte. [Standard: 150]" />
-		<string id="adjban_name_MaxNumNorthernPirateParties" text="Maximale Anzahl an NÃƒÂ¶rdliche-Piraten Trupps" />
-		<string id="adjban_hint_MaxNumNorthernPirateParties" text="Begrenzt die Gesamtzahl an nÃƒÂ¶rdlichen Piraten-Trupps auf der Weltkarte. [Standard: 5]" />
-		<string id="adjban_name_MinNumNorthernPirateParties" text="Minimale Anzahl an NÃƒÂ¶rdliche-Piraten Trupps" />
-		<string id="adjban_hint_MinNumNorthernPirateParties" text="Sichert mindestens diese Anzahl an nÃƒÂ¶rdlichen Piraten-Trupps auf der Weltkarte. [Standard: 150]" />
-		<string id="adjban_name_MaxNumSouthernPirateParties" text="Maximale Anzahl an SÃƒÂ¼dliche-Piraten Trupps" />
-		<string id="adjban_hint_MaxNumSouthernPirateParties" text="Begrenzt die Gesamtzahl an sÃƒÂ¼dlichen Piraten-Trupps auf der Weltkarte. [Standard: 5]" />
-		<string id="adjban_name_MinNumSouthernPirateParties" text="Minimale Anzahl an SÃƒÂ¼dliche-Piraten Trupps" />
-		<string id="adjban_hint_MinNumSouthernPirateParties" text="Sichert mindestens diese Anzahl an sÃƒÂ¼dlichen Piraten-Trupps auf der Weltkarte. [Standard: 150]" />
+		<string id="adjban_group_Naval" text="Piraten (Banditen zur See)" />
+		<string id="adjban_group_Creatures" text="Kreaturen und besondere Banden" />
 		<string id="adjban_group_Hideouts" text="Verstecke" />
-		<string id="adjban_name_InitialHideoutsPerFaction" text="AnfÃƒÂ¤ngliche Anzahl an Verstecken pro Fraktion" />
-		<string id="adjban_format_Hideouts" text="0 Verstecke" />
-		<string id="adjban_hint_InitialHideoutsPerFaction" text="[Standard: 3]" />
-		<string id="adjban_name_MaxHideoutsPerFaction" text="Maximale Anzahl an Verstecken pro Fraktion" />
-		<string id="adjban_hint_MaxHideoutsPerFaction" text="[Standard: 10]" />
-		<string id="adjban_name_MinPartiesToInfestHideout" text="Mindestanzahl an Trupps um Versteck zu bevÃƒÂ¶lkern" />
-		<string id="adjban_hint_MinPartiesToInfestHideout" text="[Standard: 2]" />
-		<string id="adjban_name_MaxPartiesAroundHideout" text="Maximale Anzahl an Trupps um Verstecke" />
-		<string id="adjban_hint_MaxPartiesAroundHideout" text="Maximale Anzahl an Fraktions-Trupps in der Umgebung von Verstecken. [Standard: 8]" />
-		<string id="adjban_name_MaxPartiesInHideout" text="Maximale Anzahl an Trupps in Versteck" />
-		<string id="adjban_hint_MaxPartiesInHideout" text="[Standard: 4]" />
-		<string id="adjban_name_MaxTroopCountFirstFight" text="Maximale Anzahl an Truppen im Versteck-Kampf - Faktor" />
-		<string id="adjban_hint_MaxTroopCountFirstFight" text="TatsÃƒÂ¤chliche Anzahl ist abhÃƒÂ¤ngig von der Anzahl der Truppen im Versteck und dem Fortschritt des Spielers (niedrigste Anzahl ist 12, bei Spieler-Fortschritt von 0). Der Wert 0 deaktiviert das Limit. [Standard: 1.0]" />
-		<string id="adjban_name_MaxTroopCountBossFight" text="Maximale Anzahl an Truppen im Boss-Kampf - Faktor" />
-		<string id="adjban_hint_MaxTroopCountBossFight" text="TatsÃƒÂ¤chliche Anzahl ist abhÃƒÂ¤ngig von der Anzahl der Truppen im Versteck und dem Fortschritt des Spielers (niedrigste Anzahl ist 6, bei Spieler-Fortschritt von 0). Der Wert 0 deaktiviert das Limit. [Standard: 1.0]" />
-		<string id="adjban_name_SpawnPercFirstFight" text="Spawn-Anteil im Versteck-Kampf" />
-		<string id="adjban_hint_SpawnPercFirstFight" text="Anteil der Truppen welche im Kampf durch das Versteck spawnen, vor dem Boss-Kampf. [Standard: 75%]" />
-		<string id="adjban_name_MinBanditTroopsHideoutMission" text="Mindestanzahl an Banditen Truppen in Versteck-Missionen" />
-		<string id="adjban_format_Troops" text="0 Truppen" />
-		<string id="adjban_hint_MinBanditTroopsHideoutMission" text="[Standard: 10]" />
-		<string id="adjban_name_MaxPlayerTroopsHideoutSneakInMission" text="Maximale Anzahl an Spieler Truppen in Versteck-Schleichmission" />
-		<string id="adjban_hint_MaxPlayerTroopsHideoutSneakInMission" text="Maximale Spielertruppenzahl beim Befehl &quot;Schleicht hinein&quot; in einer Versteck-Mission. [Standard: 20]" />
-		<string id="adjban_name_MaxPlayerTroopsHideoutAssaultMission" text="Maximale Anzahl an Spieler Truppen in Versteck-Angriffsmission" />
-		<string id="adjban_hint_MaxPlayerTroopsHideoutAssaultMission" text="Maximale Spielertruppenzahl bei einem direkten Versteck-Angriff. [Standard: 20]" />
+		<string id="adjban_group_Logs" text="Protokoll" />
+		<string id="adjban_group_Actions" text="Aktionen" />
+		<string id="adjban_name_BanditPartySizeLimit" text="Truppenlimit von Banditentrupps" />
+		<string id="adjban_hint_BanditPartySizeLimit" text="Anzahl der Truppen, die ein Banditentrupp fassen kann, bevor er als überfüllt gilt und sich langsamer bewegt (20 im Grundspiel). Zugleich die Größe, bei der das tägliche Wachstum endet, sofern keine maximale Wachstumsgröße gesetzt ist. Der Multiplikator darunter wird auf diesen Wert angewendet. [Standard: 0 = Spielwert verwenden]" />
+		<string id="adjban_name_SizeLimitMultiplier" text="Multiplikator für das Truppenlimit von Banditentrupps" />
+		<string id="adjban_hint_SizeLimitMultiplier" text="Multipliziert das Truppenlimit von Banditentrupps (die 20 des Spiels oder das oben gesetzte Limit). Trupps über ihrem Limit bewegen sich langsamer; solange keine maximale Wachstumsgröße gesetzt ist, endet das tägliche Wachstum an diesem Limit. [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_SizeLimitFollowsPartySize" text="Truppenlimit folgt dem Truppgrößen-Multiplikator" />
+		<string id="adjban_hint_SizeLimitFollowsPartySize" text="Multipliziert das Truppenlimit jedes Banditentrupps zusätzlich mit dem Truppgrößen-Multiplikator seiner Gruppe (wenn über 1,00), damit vergrößerte Trupps nicht langsamer werden. [Standard: Aus]" />
+		<string id="adjban_name_LooterSizeMultiplier" text="Multiplikator für die Größe von Plünderertrupps" />
+		<string id="adjban_hint_LooterSizeMultiplier" text="Multipliziert die Größe, die das Spiel für neu erscheinende Plünderertrupps auswürfelt. [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_LooterCountMultiplier" text="Multiplikator für die Anzahl der Plünderertrupps" />
+		<string id="adjban_hint_LooterCountMultiplier" text="Multipliziert die Anzahl der Plünderertrupps, die das Spiel auf der Karte hält. [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_LooterMinParties" text="Mindestanzahl an Plünderertrupps" />
+		<string id="adjban_hint_LooterMinParties" text="Hält mindestens so viele Plünderertrupps auf der Karte. Fehlende Trupps erzeugt die spieleigene Plünderer-Logik (nachts, verteilt um Städte und Dörfer). [Standard: 0 = aus]" />
+		<string id="adjban_name_LooterDailyGrowth" text="Tägliches Wachstum der Plünderer" />
+		<string id="adjban_hint_LooterDailyGrowth" text="Durchschnittliches tägliches Wachstum jedes lebenden Plünderertrupps. Der tägliche Zuwachs ist zufällig, und das Wachstum endet an der maximalen Wachstumsgröße (standardmäßig das Truppenlimit). Ein besiegter Trupp wird durch einen neuen, kleinen ersetzt. [Standard: 0 % = aus]" />
+		<string id="adjban_name_LooterGrowthMaxSize" text="Maximale Wachstumsgröße der Plünderer" />
+		<string id="adjban_hint_LooterGrowthMaxSize" text="Truppgröße, bei der das tägliche Wachstum von Plünderertrupps endet. Trupps über ihrem Truppenlimit bewegen sich langsamer; erhöht daher auch den Truppenlimit-Multiplikator, wenn sie ihr Tempo behalten sollen. [Standard: 0 = das Truppenlimit]" />
+		<string id="adjban_name_HideoutBanditSizeMultiplier" text="Multiplikator für die Größe von Banditentrupps mit Verstecken" />
+		<string id="adjban_hint_HideoutBanditSizeMultiplier" text="Multipliziert die Größe, die das Spiel für neu erscheinende Trupps jeder Banditenfraktion mit Verstecken auswürfelt. Anführertrupps bleiben unverändert. [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_HideoutBanditMinParties" text="Mindestanzahl an Trupps je Banditenfraktion" />
+		<string id="adjban_hint_HideoutBanditMinParties" text="Hält für jede Banditenfraktion mit Verstecken mindestens so viele Trupps. Fehlende Trupps erzeugt die spieleigene Banditen-Logik rund um die Verstecke dieser Fraktion. [Standard: 0 = aus]" />
+		<string id="adjban_name_HideoutBanditDailyGrowth" text="Tägliches Wachstum der Banditen mit Verstecken" />
+		<string id="adjban_hint_HideoutBanditDailyGrowth" text="Durchschnittliches tägliches Wachstum jedes lebenden Banditentrupps mit Versteck, auch der Trupps, die in Verstecken rasten. Der tägliche Zuwachs ist zufällig, und das Wachstum endet an der maximalen Wachstumsgröße (standardmäßig das Truppenlimit). [Standard: 0 % = aus]" />
+		<string id="adjban_name_HideoutBanditGrowthMaxSize" text="Maximale Wachstumsgröße der Banditen mit Verstecken" />
+		<string id="adjban_hint_HideoutBanditGrowthMaxSize" text="Truppgröße, bei der das tägliche Wachstum von Banditentrupps mit Verstecken endet. Trupps über ihrem Truppenlimit bewegen sich langsamer; erhöht daher auch den Truppenlimit-Multiplikator, wenn sie ihr Tempo behalten sollen. [Standard: 0 = das Truppenlimit]" />
+		<string id="adjban_name_DeserterSizeMultiplier" text="Multiplikator für die Größe von Deserteurtrupps" />
+		<string id="adjban_hint_DeserterSizeMultiplier" text="Multipliziert die Größe der Deserteurtrupps, die nach Schlachten entstehen. [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_DeserterCountMultiplier" text="Multiplikator für die Anzahl der Deserteurtrupps" />
+		<string id="adjban_hint_DeserterCountMultiplier" text="Multipliziert die Höchstzahl der Deserteurtrupps (50 im Grundspiel). Deserteure entstehen weiterhin nur nach Schlachten. [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_NavalSizeMultiplier" text="Multiplikator für die Größe von Piratentrupps" />
+		<string id="adjban_hint_NavalSizeMultiplier" text="Multipliziert die Besatzungsgröße neu erscheinender Banditentrupps zur See (Piraten aus War Sails). Ihre Anzahl und ihre Startpunkte bleiben Sache des Spiels. [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_CreatureSizeMultiplier" text="Multiplikator für die Größe von Kreaturenbanden" />
+		<string id="adjban_hint_CreatureSizeMultiplier" text="Multipliziert die Größe neu erscheinender Banden, die eine Overhaul-Mod nach eigenen Regeln erzeugt (zum Beispiel Spinnen und Trolle). Ihre Anzahl bleibt Sache der Overhaul-Mod. [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_MaxHideoutsMultiplier" text="Multiplikator für die Höchstzahl an Verstecken je Fraktion" />
+		<string id="adjban_hint_MaxHideoutsMultiplier" text="Multipliziert, wie viele besetzte Verstecke jede Banditenfraktion haben darf (9 im Grundspiel). Mehr Verstecke bedeuten auch mehr Banditentrupps. [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_PartiesAroundHideoutMultiplier" text="Multiplikator für Trupps um ein Versteck" />
+		<string id="adjban_hint_PartiesAroundHideoutMultiplier" text="Multipliziert, wie viele Banditentrupps je besetztem Versteck umherziehen (3 im Grundspiel). [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_PartiesInHideoutMultiplier" text="Multiplikator für Trupps im Versteck" />
+		<string id="adjban_hint_PartiesInHideoutMultiplier" text="Multipliziert, wie viele Banditentrupps in einem Versteck rasten dürfen (3 im Grundspiel). [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_FirstFightCapMultiplier" text="Multiplikator für die Truppenobergrenze im ersten Versteckkampf" />
+		<string id="adjban_hint_FirstFightCapMultiplier" text="Multipliziert die Höchstzahl der Banditen im ersten Kampf im Versteck (22 bis 33 im Grundspiel, steigt mit Eurem Fortschritt). [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_BossFightCapMultiplier" text="Multiplikator für die Truppenobergrenze im Anführerkampf" />
+		<string id="adjban_hint_BossFightCapMultiplier" text="Multipliziert die Höchstzahl der Banditen im Anführerkampf im Versteck (6 bis 11 im Grundspiel, steigt mit Eurem Fortschritt). [Standard: 1,00 = unverändert]" />
+		<string id="adjban_name_InitialHideouts" text="Verstecke je Fraktion zu Spielbeginn" />
+		<string id="adjban_hint_InitialHideouts" text="Besetzte Verstecke je Banditenfraktion beim Start einer neuen Kampagne (7 im Grundspiel). Wirkt nur auf neue Kampagnen. [Standard: 0 = Spielwert verwenden]" />
+		<string id="adjban_name_PartiesToInfest" text="Nötige Trupps, um ein Versteck zu besetzen" />
+		<string id="adjban_hint_PartiesToInfest" text="Banditentrupps, die sich in einem Versteck aufhalten müssen, damit es als besetzt gilt (2 im Grundspiel). [Standard: 0 = Spielwert verwenden]" />
+		<string id="adjban_name_FirstFightSharePercent" text="Anteil der Banditen im ersten Kampf (%)" />
+		<string id="adjban_hint_FirstFightSharePercent" text="Prozentsatz der Banditen des Verstecks, die in der ersten Phase kämpfen (80 im Grundspiel). [Standard: 0 = Spielwert verwenden]" />
+		<string id="adjban_name_MinBanditTroopsInMission" text="Mindestanzahl an Banditen im Versteckkampf" />
+		<string id="adjban_hint_MinBanditTroopsInMission" text="Mindestanzahl der Banditen in einem Versteckkampf (10 im Grundspiel). [Standard: 0 = Spielwert verwenden]" />
+		<string id="adjban_name_PlayerSneakInMin" text="Spielertruppen beim Einschleichen: Minimum" />
+		<string id="adjban_hint_PlayerSneakInMin" text="Untergrenze der Spielertruppen beim Einschleichen in ein Versteck (25 im Grundspiel). [Standard: 0 = Spielwert verwenden]" />
+		<string id="adjban_name_PlayerSneakInMax" text="Spielertruppen beim Einschleichen: Maximum" />
+		<string id="adjban_hint_PlayerSneakInMax" text="Obergrenze der Spielertruppen beim Einschleichen in ein Versteck (40 im Grundspiel, vor Vorteilsboni). [Standard: 0 = Spielwert verwenden]" />
+		<string id="adjban_name_PlayerAssaultMin" text="Spielertruppen beim Sturmangriff: Minimum" />
+		<string id="adjban_hint_PlayerAssaultMin" text="Untergrenze der Spielertruppen bei einem direkten Angriff auf ein Versteck (8 im Grundspiel). [Standard: 0 = Spielwert verwenden]" />
+		<string id="adjban_name_PlayerAssaultMax" text="Spielertruppen beim Sturmangriff: Maximum" />
+		<string id="adjban_hint_PlayerAssaultMax" text="Obergrenze der Spielertruppen bei einem direkten Angriff auf ein Versteck (15 im Grundspiel, vor Vorteilsboni). [Standard: 0 = Spielwert verwenden]" />
 		<string id="adjban_name_EnableLogging" text="Protokollierung aktivieren" />
 		<string id="adjban_hint_EnableLogging" text="Schreibt Debug-Informationen nach %USERPROFILE%\Documents\Mount and Blade II Bannerlord\Configs\ModLogs\AdjustableBandits.log. [Standard: Aus]" />
-		<string id="adjban_group_Actions" text="Aktionen" />
-		<string id="adjban_name_ResetSettingsFromJsonDefaults" text="Einstellungen aus defaults-JSON zurÃƒÂ¼cksetzen" />
-		<string id="adjban_hint_ResetSettingsFromJsonDefaults" text="LÃƒÂ¤dt Werte aus ModuleData/adjustablebandits.defaults.json und wendet sie an. MCM erneut ÃƒÂ¶ffnen, um aktualisierte Werte zu sehen." />
-		<string id="adjban_content_ResetSettingsFromJsonDefaults" text="Aus JSON zurÃƒÂ¼cksetzen" />
-		<string id="adjban_name_RemoveBanditParties" text="Entferne alle Banditen-Trupps" />
-		<string id="adjban_hint_RemoveBanditParties" text="Entfernt alle Banditen-Trupps im laufenden Spiel; kann nicht rÃƒÂ¼ckgÃƒÂ¤ngig gemacht werden!" />
-		<string id="adjban_content_RemoveBanditParties" text="Entferne Banditen-Trupps" />
-		<string id="adjban_inquiryTitle_RemoveBandits" text="Banditen-Trupps entfernen..." />
-		<string id="adjban_inquiryText_RemoveBandits" text="Alle Banditen-Trupps entfernen?
-      Kann nicht rÃƒÂ¼ckgÃƒÂ¤ngig gemacht werden!" />
+		<string id="adjban_name_GetPartyDetails" text="Truppdetails anzeigen" />
+		<string id="adjban_hint_ShowBanditReport" text="Zeigt jede Banditenfraktion der aktuellen Kampagne mit Gruppe, Truppanzahl und Durchschnittsgröße sowie die Werte des Spiels neben den wirksamen Werten. Nennt außerdem den Speicherort der Datei für Einstellungen je Fraktion." />
+		<string id="adjban_content_GetPartyDetails" text="Truppdetails anzeigen" />
+		<string id="adjban_name_RemoveBanditParties" text="Alle Banditentrupps entfernen" />
+		<string id="adjban_hint_RemoveBanditParties" text="Entfernt alle Banditentrupps aus dem aktuellen Spiel. Das kann nicht rückgängig gemacht werden." />
+		<string id="adjban_content_RemoveBanditParties" text="Banditen entfernen" />
+		<string id="adjban_name_RemoveHideouts" text="Alle Verstecke entfernen" />
+		<string id="adjban_hint_RemoveHideouts" text="Entfernt alle Verstecke aus dem aktuellen Spiel. Das kann nicht rückgängig gemacht werden." />
+		<string id="adjban_content_RemoveHideouts" text="Verstecke entfernen" />
+		<string id="adjban_name_ResetToDefaults" text="Alle Einstellungen auf Standard zurücksetzen" />
+		<string id="adjban_hint_ResetToDefaults" text="Setzt jede Einstellung dieses Profils auf ihren Standardwert zurück (Multiplikatoren 1,00, feste Werte 0 = Spielwert, Wachstum und Mindestanzahlen aus) und speichert. Öffnet die Mod-Optionen erneut, um die aktualisierten Werte zu sehen. Die Datei mit Einstellungen je Fraktion wird nicht verändert." />
+		<string id="adjban_content_ResetToDefaults" text="Auf Standard zurücksetzen" />
+		<string id="adjban_text_NeedCampaign" text="Ladet zuerst eine Kampagne." />
+		<string id="adjban_text_ReportTitle" text="Details zu Banditentrupps" />
+		<string id="adjban_ok" text="OK" />
+		<string id="adjban_inquiryTitle_RemoveBandits" text="Banditen werden entfernt..." />
+		<string id="adjban_inquiryText_RemoveBandits" text="Alle Banditentrupps entfernen?&#xA;Das kann nicht rückgängig gemacht werden!" />
+		<string id="adjban_inquiryTitle_RemoveHideouts" text="Verstecke werden entfernt..." />
+		<string id="adjban_inquiryText_RemoveHideouts" text="Alle Verstecke entfernen?&#xA;Das kann nicht rückgängig gemacht werden!" />
 		<string id="adjban_yes" text="Ja" />
 		<string id="adjban_no" text="Nein" />
-		<string id="adjban_name_RemoveHideouts" text="Entferne alle Verstecke" />
-		<string id="adjban_hint_RemoveHideouts" text="Entfernt alle Verstecke im laufenden Spiel; kann nicht rÃƒÂ¼ckgÃƒÂ¤ngig gemacht werden!" />
-		<string id="adjban_content_RemoveHideouts" text="Entferne Verstecke" />
-		<string id="adjban_inquiryTitle_RemoveHideouts" text="Verstecke entfernen..." />
-		<string id="adjban_inquiryText_RemoveHideouts" text="Alle Verstecke entfernen?
-      Kann nicht rÃƒÂ¼ckgÃƒÂ¤ngig gemacht werden!" />
-		<string id="adjban_name_GetPartyDetails" text="Truppdetails anzeigen" />
-		<string id="adjban_hint_GetPartyDetails" text="Zeigt Gesamtanzahl und DurchschnittsgrÃƒÂ¶ÃƒÅ¸e pro Banditenfraktion; protokolliert jeden Trupp mit GrÃƒÂ¶ÃƒÅ¸e." />
-		<string id="adjban_content_GetPartyDetails" text="Truppdetails anzeigen" />
-		<string id="adjban_text_BanditBonus" text="Banditen Bonus" />
+		<string id="adjban_inquiryTitle_ResetToDefaults" text="Einstellungen zurücksetzen" />
+		<string id="adjban_inquiryText_ResetToDefaults" text="Alle Einstellungen von Adjustable Bandits für dieses Profil auf die Standardwerte zurücksetzen?" />
+		<string id="adjban_text_ResetDone" text="Adjustable Bandits: Einstellungen auf Standard zurückgesetzt. Öffnet die Mod-Optionen erneut, um sie zu sehen." />
+		<string id="adjban_text_SizeLimitFactor" text="Adjustable Bandits" />
 	</strings>
 </base>

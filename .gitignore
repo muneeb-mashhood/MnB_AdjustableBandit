@@ -42,3 +42,6 @@ _Workshop/WorkshopUpdate.xml
 steam_workshop_uploader.txt
 # app code
 .env
+
+# decompiled game/mod sources (reference only, never commit)
+/_decompiled/

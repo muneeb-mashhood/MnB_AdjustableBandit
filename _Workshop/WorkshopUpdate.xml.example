@@ -4,7 +4,7 @@
         <!-- Can be found in the URL of your workshop item -->
     </GetItem>
     <UpdateItem>
-        <ModuleFolder Value="C:\Path\To\Bannerlord\Modules\AdjustableBandits"/>
+        <ModuleFolder Value="__MODULE_FOLDER__"/>
         <!-- A direct path of your module -->
         <ChangeNotes Value="CHANGE_NOTES_HERE" />
         <!-- Insert patch notes -->
