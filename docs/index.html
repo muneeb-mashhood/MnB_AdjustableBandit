@@ -41,6 +41,9 @@
   .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
   .seg button:focus-visible { outline: 2px solid var(--series-1); outline-offset: -2px; }
   .ctl-label { font-size: 13px; color: var(--text-secondary); margin-right: 6px; }
+  .fld { font-size: 13px; color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; }
+  .fld input { font: inherit; font-size: 13px; width: 78px; padding: 4px 6px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+  .fld input:focus-visible { outline: 2px solid var(--series-1); outline-offset: 0; }
   .chart-wrap { position: relative; }
   svg { display: block; width: 100%; height: auto; overflow: visible; }
   svg text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
@@ -159,10 +162,15 @@
 
   <section class="card" id="fill">
     <h2>Minimum fill rate: how fast the map fills up</h2>
-    <p>The chart plays four nights with a minimum of 200 parties, starting from 100. Pick a fill rate and how many parties are lost during each day (to lords, caravans and you) to see whether the minimum holds.</p>
+    <p>The chart plays four nights. Pick a fill rate, or type your own values as you would set them in the mod, and how many parties are lost during each day (to lords, caravans and you) to see whether the minimum holds.</p>
     <div class="controls">
       <div><span class="ctl-label">Fill rate per night hour</span><span class="seg" id="seg-rate"></span></div>
-      <div><span class="ctl-label">Parties lost per day</span><span class="seg" id="seg-loss"></span></div>
+      <label class="fld">or type it <input type="number" id="in-rate" min="1" max="100" step="1" value="7"> %</label>
+    </div>
+    <div class="controls">
+      <label class="fld">Minimum Number of Parties <input type="number" id="in-min" min="1" max="2000" step="1" value="200"></label>
+      <label class="fld">Parties on the map at the start <input type="number" id="in-start" min="0" max="2000" step="1" value="100"></label>
+      <label class="fld">Parties lost per day <input type="number" id="in-loss" min="0" max="1000" step="1" value="0"></label>
     </div>
     <div class="chart-wrap" id="fill-wrap">
       <svg id="fill-chart" viewBox="0 0 940 380" role="img" aria-label="Line chart of the number of parties on the map over four nights for the chosen fill rate"></svg>
@@ -268,6 +276,12 @@
 
   var MIN = 200, START = 100, NIGHTS = 4, HOURS = 4;
   var state = { rate: 7, loss: 0 };
+  // A typed value, held inside the field's own min and max; an empty or invalid field keeps the last value.
+  function readNumber(input, fallback) {
+    var v = parseFloat(input.value);
+    if (isNaN(v)) return fallback;
+    return Math.max(parseFloat(input.min), Math.min(parseFloat(input.max), v));
+  }
   var svg = document.getElementById('fill-chart'), tip = document.getElementById('fill-tip'), wrap = document.getElementById('fill-wrap');
   var W = 940, H = 380, M = { l: 52, r: 120, t: 16, b: 44 };
   var PW = W - M.l - M.r, PH = H - M.t - M.b;
@@ -292,6 +306,8 @@
   function draw() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var pts = simulate(), last = pts.length - 1;
+    var top = Math.max(MIN, START) * 1.1, yStep = top <= 60 ? 10 : top <= 130 ? 25 : top <= 280 ? 50 : top <= 600 ? 100 : top <= 1300 ? 250 : 500;
+    YMAX = Math.ceil(top / yStep) * yStep;
     var x = function (i) { return M.l + i / last * PW; };
     var y = function (v) { return M.t + PH - v / YMAX * PH; };
 
@@ -307,7 +323,7 @@
         i = j + 1;
       } else i++;
     }
-    for (var t = 0; t <= YMAX; t += 50) {
+    for (var t = 0; t <= YMAX; t += yStep) {
       svg.appendChild(el('line', { x1: M.l, x2: M.l + PW, y1: y(t), y2: y(t), 'class': t === 0 ? 'axisline' : 'gridline' }));
       svg.appendChild(el('text', { x: M.l - 8, y: y(t) + 4, 'text-anchor': 'end' }, String(t)));
     }
@@ -355,7 +371,7 @@
     text += state.loss > 0
       ? ', and with ' + state.loss + ' parties lost each day it stands at ' + end + ' after the fourth night. '
       : ', and reaches ' + end + ' after the fourth night. ';
-    text += end >= MIN - 5 ? 'The minimum of ' + MIN + ' holds.' : 'The minimum of ' + MIN + ' is not reached; a higher rate is needed.';
+    text += end >= MIN * 0.97 ? 'The minimum of ' + MIN + ' holds.' : 'The minimum of ' + MIN + ' is not reached; a higher rate is needed.';
     document.getElementById('fill-caption').textContent = text;
   }
 
@@ -367,8 +383,20 @@
   });
   document.getElementById('fill-table').innerHTML = rows + '</tbody>';
 
-  fillSeg('seg-rate', [7, 10, 16, 25, 50, 100], 7, '%', function (v) { state.rate = v; draw(); });
-  fillSeg('seg-loss', [0, 20, 45], 0, '', function (v) { state.loss = v; draw(); });
+  var inRate = document.getElementById('in-rate'), inMin = document.getElementById('in-min'),
+      inStart = document.getElementById('in-start'), inLoss = document.getElementById('in-loss');
+  function typed() {
+    state.rate = readNumber(inRate, state.rate);
+    MIN = Math.round(readNumber(inMin, MIN));
+    START = Math.round(readNumber(inStart, START));
+    state.loss = Math.round(readNumber(inLoss, state.loss));
+    Array.prototype.forEach.call(document.getElementById('seg-rate').querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', parseFloat(b.textContent) === state.rate ? 'true' : 'false');
+    });
+    draw();
+  }
+  [inRate, inMin, inStart, inLoss].forEach(function (input) { input.addEventListener('input', typed); });
+  fillSeg('seg-rate', [7, 10, 16, 25, 50, 100], 7, '%', function (v) { inRate.value = v; typed(); });
   draw();
 })();
 </script>
