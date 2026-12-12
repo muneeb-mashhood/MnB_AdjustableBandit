@@ -1,0 +1,124 @@
+[h1]Adjustable Bandits[/h1]
+Haritada kaç haydut birliğinin dolaşacağını, ne kadar büyük olacaklarını ve sığınakların nasıl davranacağını ayarlayın.
+
+[b]Her ayar oyunun kendi değeriyle başlar.[/b] Modu kurmak, siz bir ayarı değiştirene kadar hiçbir şeyi değiştirmez.
+
+Bannerlord 1.5.7 içindir. War Sails, TAOM ve The Old Realms ile çalışır.
+
+[b]Hesaplamalar ve grafik içeren tam rehber (İngilizce):[/b] [url=https://muneeb-mashhood.github.io/MnB_AdjustableBandit/]muneeb-mashhood.github.io/MnB_AdjustableBandit[/url]
+
+Not: Modun oyun içi dili İngilizce, Almanca ve Basitleştirilmiş Çincedir. Bu yüzden ayar adları aşağıda oyunda göründüğü gibi İngilizce yazılmıştır.
+
+[hr][/hr]
+
+[h2]Gereksinimler[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2859188632]Harmony[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2859238197]Mod Configuration Menu v5[/url]
+[/list]
+Yükleme sırası: War Sails'in ve tüm büyük modların (overhaul) altında.
+
+[h2]Başlangıç[/h2]
+[olist]
+[*]Bu moda ve iki gereksinime abone olun.
+[*]Oyunda Options > Mod Options > Adjustable Bandits ekranını açın.
+[*]İstediğinizi değiştirip onaylayın. Yeniden başlatma gerekmez.
+[/olist]
+Ayarlar, o andan sonra ortaya çıkan birlikleri etkiler. Haritadaki birlikler boyutlarını korur ve bir üst sınırı tutturmak için hiçbir birlik silinmez.
+
+[hr][/hr]
+
+[h2]Grup başına ayarlar[/h2]
+Yağmacılar (looters), asker kaçakları (deserters), çöl, bozkır, orman ve dağ haydutları, deniz akıncıları ve korsanların her birinin kendi bloğu vardır. Büyük modların haydut grupları "other bandits" değerlerini kullanır.
+[list]
+[*][b]Party Size Multiplier:[/b] yeni ortaya çıkan birliklerin boyutu. 1.00 oyunun boyutudur, 2.00 iki katına çıkarır.
+[*][b]Minimum Number of Parties:[/b] mod haritada en az bu kadar birlik tutar. Yağmacılar ve sığınağı olan gruplar için geçerlidir.
+[*][b]Maximum Number of Parties:[/b] bu sayının üzerinde yeni birlik ortaya çıkmaz.
+[*][b]Looter / Bandit Minimum Fill Rate:[/b] minimuma olan açığın ne kadar hızlı kapatılacağı (varsayılan %7 ve %10).
+[*][b]Bandit Party Size Limit:[/b] haydut birliklerinin yavaşlamaya başladığı boyut. Boyutu sınırlamaz.
+[/list]
+
+[h2]Minimum nasıl çalışır[/h2]
+Her gece saatinde (22:00 - 02:00): [b]ortaya çıkan birlik = (minimum - haritadaki birlik) x doldurma oranı[/b]
+
+Birlikleri oyunun kendi sistemi oluşturur; bu yüzden normal altın, yiyecek ve emirlerle gelirler.
+[table]
+[tr][th]Doldurma oranı[/th][th]Bir gecede kapanan açık[/th][/tr]
+[tr][td]%7[/td][td]%25[/td][/tr]
+[tr][td]%16[/td][td]%50[/td][/tr]
+[tr][td]%44[/td][td]%90[/td][/tr]
+[tr][td]%100[/td][td]tamamı, ilk saatte[/td][/tr]
+[/table]
+Oyunun oluşturduğundan daha fazla yağmacı için minimumu yükseltin. Maksimum yalnızca bir üst sınırdır: oyun, haydutların yerleştiği her sığınak için en fazla 7 yağmacı birliği oluşturur.
+
+[h2]Sığınaklar (Hideouts)[/h2]
+[list]
+[*][b]Initial / Maximum Hideouts per Faction:[/b] 7 ve 9 (War Sails ile 8 ve 10).
+[*][b]Minimum Parties to Infest Hideout:[/b] 2.
+[*][b]Maximum Parties in / around Hideout:[/b] 3 ve 3.
+[*][b]Maximum Troop Count in First Fight / Boss Fight - Factor:[/b] oyunun sınırlarını çarpar (22-33 ve 6-11 haydut). 0 sınırı kaldırır.
+[*][b]Spawn Percentage in First Fight:[/b] %80. Geri kalanı patronla bekler.
+[*][b]Minimum Bandit Troops in Hideout Mission:[/b] 10.
+[*][b]Maximum Player Troops in Sneak-In / Assault Mission:[/b] 40 ve 15, artı yetenek bonusu.
+[/list]
+
+[h2]İşlemler (Actions)[/h2]
+[list]
+[*][b]Get Party Details:[/b] grup başına birlik sayısı ve boyutları ile oyunun değerleri ve geçerli değerler.
+[*][b]Reset settings from defaults JSON:[/b] modun varsayılanlar dosyasındaki değerlere döner; kendi ayar setinizi saklamak için bu dosyayı düzenleyebilirsiniz.
+[*][b]Remove all bandit parties / hideouts:[/b] onay ister.
+[*][b]Enable Logging:[/b] sorun giderme için.
+[/list]
+
+[hr][/hr]
+
+[h2]Örnekler[/h2]
+[list]
+[*][b]Daha kolay bir başlangıç:[/b] Looter Party Size Multiplier 0.50, en fazla 100 yağmacı birliği.
+[*][b]Tehlikeli bir dünya:[/b] boyut çarpanları 2.00, yağmacı minimumu 250 ve maksimumu 300, doldurma oranları %30, Bandit Party Size Limit 40.
+[*][b]Daha büyük sığınak savaşları:[/b] ilk savaş çarpanı 2.5, patron savaşı çarpanı 2.0, oyuncu askerleri 60 / 30.
+[/list]
+
+[h2]Uyumluluk[/h2]
+[list]
+[*][b]War Sails:[/b] desteklenir; deniz akıncıları ve korsanlar için kendi varsayılanları ve ayarları vardır.
+[*][b]TAOM, The Old Realms ve diğer büyük modlar:[/b] mod, yüklü haydut kurallarının üzerinde çalışır. Girdiğiniz sayılar büyük modun kendi sayılarının yerini alır; Get Party Details ikisini de gösterir.
+[*]Büyük modların [b]yaratık grupları[/b] yalnızca boyut çarpanını kullanır.
+[*]Devam eden bir oyuna eklenebilir. 1.x ve 2.0 ayarları aktarılmaz.
+[/list]
+
+[hr][/hr]
+
+[h2]Bağlantılar[/h2]
+[b]Bu mod[/b]
+[list]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableBandit]github.com/muneeb-mashhood/MnB_AdjustableBandit[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]nexusmods.com/mountandblade2bannerlord/mods/10012[/url]
+[*]Rehber: [url=https://muneeb-mashhood.github.io/MnB_AdjustableBandit/]muneeb-mashhood.github.io/MnB_AdjustableBandit[/url]
+[/list]
+
+[b]Orijinal mod: [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url][/b]
+[list]
+[*]Steam Atölyesi: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2896450980]steamcommunity.com/sharedfiles/filedetails/?id=2896450980[/url]
+[*]GitHub: [url=https://github.com/XT-0xFF/MBAdjustableBandits]github.com/XT-0xFF/MBAdjustableBandits[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6599]nexusmods.com/mountandblade2bannerlord/mods/6599[/url]
+[/list]
+
+[b]Diğer modum: Adjustable Leveling[/b]
+[list]
+[*]Steam Atölyesi: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3665042349]steamcommunity.com/sharedfiles/filedetails/?id=3665042349[/url]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableLeveling]github.com/muneeb-mashhood/MnB_AdjustableLeveling[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10043]nexusmods.com/mountandblade2bannerlord/mods/10043[/url]
+[/list]
+
+[h2]Emeği geçenler[/h2]
+[list]
+[*][b][url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url] (GitHub'da XT-0xFF):[/b] orijinal mod, tasarım ve kod.
+[*][b]Ben:[/b] güncel oyun sürümüne uyarlama, War Sails ve büyük mod desteği, süregelen bakım.
+[/list]
+
+[h2]Açıklama[/h2]
+Orijinal modun sahibi ben değilim. Bu projenin temelindeki tüm emek, orijinal yapımcı [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url]'a aittir. Bu sürüm, modun güncel oyun sürümüyle çalışmaya devam etmesi için yazarın izniyle sürdürülmektedir.
+
+[h2]Geri bildirim[/h2]
+Öneriler, fikirler ve hata bildirimleri memnuniyetle karşılanır. Dünyanızı tam istediğiniz gibi şekillendirmenin keyfini çıkarın!

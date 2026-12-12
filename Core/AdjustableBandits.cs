@@ -1,4 +1,3 @@
-﻿using MCM.Abstractions.Base.Global;
 using System;
 using System.IO;
 using TaleWorlds.CampaignSystem;
@@ -11,8 +10,8 @@ namespace AdjustableBandits
 {
 	public class AdjustableBandits : MBSubModuleBase
 	{
-		private static readonly MCMSettings FallbackSettings = new MCMSettings();
-		private static MCMSettings settings;
+		private static bool startLogged;
+		private static MCMSettings fallbackSettings;
 		private static readonly string LogPath = Path.Combine(
 			Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
 			"Mount and Blade II Bannerlord",
@@ -20,36 +19,36 @@ namespace AdjustableBandits
 			"ModLogs",
 			"AdjustableBandits.log");
 
-		/// <summary>
-		/// TEMP-LOG: test phase switch. While true, routine detail and the extra test output are written
-		/// whatever the logging setting says. Set to false (and remove the TEMP-LOG blocks) after testing.
-		/// </summary>
-		internal static readonly bool TemporaryVerbose = false;
-
 		private bool isInitialized;
 
-		/// <summary>The MCM settings, or neutral values (which change nothing) while MCM is not available.</summary>
+		/// <summary>The settings, or the defaults while the options page is not available.</summary>
 		public static MCMSettings GetSettings()
 		{
-			if (settings != null)
-				return settings;
-
 			try
 			{
-				settings = GlobalSettings<MCMSettings>.Instance;
+				var instance = MCMSettings.Instance;
+				if (instance != null)
+				{
+					instance.NormalizeMinMaxValues();
+					return instance;
+				}
 			}
-			catch (Exception exc)
+			catch
 			{
-				LogError($"settings: failed to read MCM settings: {exc}");
+				// The options framework is not ready (or missing); the defaults below apply.
 			}
-
-			return settings ?? FallbackSettings;
+			return fallbackSettings ?? (fallbackSettings = new MCMSettings());
 		}
 
 		protected override void OnBeforeInitialModuleScreenSetAsRoot()
 		{
 			base.OnBeforeInitialModuleScreenSetAsRoot();
 			EnsureInitialized();
+			if (!startLogged)
+			{
+				startLogged = true;
+				LogInfo($"start: version {typeof(AdjustableBandits).Assembly.GetName().Version}, profile '{BanditProfile.Id}'.");
+			}
 		}
 
 		protected override void OnGameStart(Game game, IGameStarter gameStarterObject)
@@ -127,7 +126,7 @@ namespace AdjustableBandits
 		{
 			try
 			{
-				if (!TemporaryVerbose && !GetSettings().EnableLogging)
+				if (!GetSettings().EnableLogging)
 					return;
 			}
 			catch

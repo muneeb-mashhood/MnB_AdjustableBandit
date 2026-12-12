@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using Helpers;
 using System;
 using System.Collections.Generic;
@@ -22,8 +22,6 @@ namespace AdjustableBandits
 	internal sealed class BanditPopulationBehavior : CampaignBehaviorBase
 	{
 		// The game fills a shortfall at these hourly rates during the night; minimum parties use the same pace.
-		private const float BanditSpawnRatio = 0.1f;
-		private const float LooterSpawnRatio = 0.07f;
 
 		private static readonly MethodInfo SpawnBanditPartyMethod = AccessTools.Method(typeof(BanditSpawnCampaignBehavior), "SpawnBanditParty");
 		private static readonly MethodInfo SpawnLooterPartyMethod = AccessTools.Method(typeof(BanditSpawnCampaignBehavior), "SpawnLooterParty");
@@ -60,85 +58,12 @@ namespace AdjustableBandits
 					var inner = ((AdjustableBanditsDensityModel)activeModel).Inner;
 					AdjustableBandits.LogInfo($"session: profile '{BanditProfile.Id}', sitting on '{inner.GetType().FullName}', {Clan.BanditFactions.Count()} bandit factions.");
 				}
-
-				TempLogSettings();
-				TempLogFactions("session");
 			}
 			catch (Exception exc)
 			{
 				AdjustableBandits.LogError($"session: start-up failed: {exc}");
 			}
 		}
-
-		#region TEMP-LOG (test phase only; remove with AdjustableBandits.TemporaryVerbose)
-		private static void TempLogSettings()
-		{
-			if (!AdjustableBandits.TemporaryVerbose)
-				return;
-			try
-			{
-				var settings = AdjustableBandits.GetSettings();
-				var values = settings.GetType()
-					.GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
-					.Where(p => p.CanRead && p.GetIndexParameters().Length == 0 && (p.PropertyType.IsPrimitive || p.PropertyType == typeof(string)))
-					.Select(p => $"{p.Name}={Convert.ToString(p.GetValue(settings), System.Globalization.CultureInfo.InvariantCulture)}");
-				AdjustableBandits.WriteLog("settings: " + string.Join(", ", values));
-
-				var model = Campaign.Current?.Models?.BanditDensityModel;
-				if (model != null)
-					AdjustableBandits.WriteLog(
-						$"model: max hideouts per faction={model.NumberOfMaximumHideoutsAtEachBanditFaction}, initial hideouts={model.NumberOfInitialHideoutsAtEachBanditFaction}, " +
-						$"parties around hideout={model.NumberOfMaximumBanditPartiesAroundEachHideout}, parties in hideout={model.NumberOfMaximumBanditPartiesInEachHideout}, " +
-						$"parties to infest={model.NumberOfMinimumBanditPartiesInAHideoutToInfestIt}, min troops in hideout mission={model.NumberOfMinimumBanditTroopsInHideoutMission}, " +
-						$"first fight cap={model.NumberOfMaximumTroopCountForFirstFightInHideout}, boss fight cap={model.NumberOfMaximumTroopCountForBossFightInHideout}, " +
-						$"first fight share={model.SpawnPercentageForFirstFightInHideoutMission:0.##}");
-			}
-			catch (Exception exc)
-			{
-				AdjustableBandits.WriteLog($"settings: dump failed: {exc.Message}");
-			}
-		}
-
-		/// <summary>One line per bandit faction: the values in effect and what is on the map right now.</summary>
-		private static void TempLogFactions(string tag)
-		{
-			if (!AdjustableBandits.TemporaryVerbose)
-				return;
-			try
-			{
-				foreach (var clan in Clan.BanditFactions)
-				{
-					if (clan == null)
-						continue;
-					var tuning = BanditClans.GetTuning(clan);
-					var sizes = clan.WarPartyComponents
-						.Where(c => c?.MobileParty?.MemberRoster != null)
-						.Select(c => c.MobileParty.MemberRoster.TotalManCount)
-						.ToList();
-					var limits = clan.WarPartyComponents
-						.Where(c => c?.MobileParty?.Party != null)
-						.Select(c => c.MobileParty.Party.PartySizeLimit)
-						.ToList();
-					var hideouts = Hideout.All.Count(h => h?.Settlement != null && h.Settlement.Culture == clan.Culture && h.IsInfested);
-					AdjustableBandits.WriteLog(
-						$"{tag}: faction '{clan.StringId}' group={tuning.Group} | settings: size x{tuning.SizeMultiplier:0.##}, count x{tuning.CountMultiplier:0.##}, " +
-						$"min parties {tuning.MinParties}, growth {tuning.DailyGrowth:0.#%}/day, growth max {tuning.GrowthMaxSize}, size limit {tuning.SizeLimit} | " +
-						$"map: parties {sizes.Count}, troops {sizes.Sum()}, size min/avg/max {(sizes.Count > 0 ? sizes.Min() : 0)}/{(sizes.Count > 0 ? sizes.Average() : 0):0.#}/{(sizes.Count > 0 ? sizes.Max() : 0)}, " +
-						$"party size limit min/max {(limits.Count > 0 ? limits.Min() : 0)}/{(limits.Count > 0 ? limits.Max() : 0)}, infested hideouts {hideouts}, " +
-						$"looter cap {Campaign.Current.Models.BanditDensityModel.GetMaxSupportedNumberOfLootersForClan(clan)}" +
-						(tuning.MinParties <= 0
-							? ""
-							: sizes.Count >= tuning.MinParties
-								? $" -> minimum {tuning.MinParties} REACHED ({sizes.Count - tuning.MinParties} above)"
-								: $" -> minimum {tuning.MinParties} not reached yet, {tuning.MinParties - sizes.Count} short (filled at night, {(tuning.Group == BanditGroup.Looters ? "7" : "10")}% of the shortfall per hour)"));
-				}
-			}
-			catch (Exception exc)
-			{
-				AdjustableBandits.WriteLog($"{tag}: faction summary failed: {exc.Message}");
-			}
-		}
-		#endregion
 
 		/// <summary>
 		/// The game raises this once a new party has its roster from its template, whoever spawned it (the
@@ -166,7 +91,6 @@ namespace AdjustableBandits
 			try
 			{
 				PartyScaling.DailyGrowth();
-				TempLogFactions($"day {(int)CampaignTime.Now.ToDays}");
 			}
 			catch (Exception exc)
 			{
@@ -210,7 +134,7 @@ namespace AdjustableBandits
 						return;
 					}
 
-					var count = MBRandom.RoundRandomized(shortfall * BanditSpawnRatio);
+					var count = MBRandom.RoundRandomized(shortfall * FillRate(AdjustableBandits.GetSettings().BanditMinimumFillRate));
 					for (var i = 0; i < count; i++)
 						SpawnBanditPartyMethod.Invoke(spawner, new object[] { clan });
 					if (count > 0)
@@ -221,7 +145,7 @@ namespace AdjustableBandits
 					if (SpawnLooterPartyMethod == null || AdjustableBanditsDensityModel.GetBaseLooterCap(clan) <= 0)
 						return;
 
-					var count = MBRandom.RoundRandomized(shortfall * LooterSpawnRatio);
+					var count = MBRandom.RoundRandomized(shortfall * FillRate(AdjustableBandits.GetSettings().LooterMinimumFillRate));
 					for (var i = 0; i < count; i++)
 						SpawnLooterPartyMethod.Invoke(spawner, new object[] { clan, false });
 					if (count > 0)
@@ -232,6 +156,12 @@ namespace AdjustableBandits
 			{
 				ReportOnce("failed:" + clan?.StringId, $"minimums: spawning for '{clan?.StringId}' failed: {exc}");
 			}
+		}
+
+		/// <summary>Share of the shortfall spawned in one night hour, from a percentage setting.</summary>
+		private static float FillRate(int percent)
+		{
+			return Math.Max(1, Math.Min(100, percent)) / 100f;
 		}
 
 		private void ReportOnce(string key, string message)

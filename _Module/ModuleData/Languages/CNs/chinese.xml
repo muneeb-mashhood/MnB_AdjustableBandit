@@ -1,104 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
-<base
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
 	<tags>
 		<tag language="简体中文" />
 	</tags>
 	<strings>
-		<string id="adjban_group_General" text="通用" />
 		<string id="adjban_group_Looters" text="劫匪" />
-		<string id="adjban_group_HideoutBandits" text="巢穴强盗" />
+		<string id="adjban_group_Bandits" text="强盗" />
+		<string id="adjban_group_SeaRaidersCorsairs" text="海掠者与海盗" />
 		<string id="adjban_group_Deserters" text="逃兵" />
-		<string id="adjban_group_Naval" text="海盗（海上强盗）" />
-		<string id="adjban_group_Creatures" text="生物与特殊队伍" />
-		<string id="adjban_group_Hideouts" text="巢穴" />
 		<string id="adjban_group_Logs" text="日志" />
-		<string id="adjban_group_Actions" text="操作" />
-		<string id="adjban_name_BanditPartySizeLimit" text="强盗队伍规模上限" />
-		<string id="adjban_hint_BanditPartySizeLimit" text="强盗队伍在被视为超员并减速之前可容纳的士兵数量（原版为 20）。未设置增长最大规模时，每日增长也在此规模停止。下方的倍率会作用于该数值。[默认：0 = 使用游戏数值]" />
-		<string id="adjban_name_SizeLimitMultiplier" text="强盗队伍规模上限倍率" />
-		<string id="adjban_hint_SizeLimitMultiplier" text="将强盗队伍的规模上限乘以该倍率（游戏的 20，或上方设置的上限）。超过上限的队伍移动更慢；未设置增长最大规模时，每日增长到达该上限即停止。[默认：1.00 = 不变]" />
-		<string id="adjban_name_SizeLimitFollowsPartySize" text="规模上限随队伍规模倍率提高" />
-		<string id="adjban_hint_SizeLimitFollowsPartySize" text="额外将每支强盗队伍的规模上限乘以其所属分组的队伍规模倍率（高于 1.00 时），使放大后的队伍不会被减速。[默认：关闭]" />
-		<string id="adjban_name_LooterSizeMultiplier" text="劫匪队伍规模倍率" />
-		<string id="adjban_hint_LooterSizeMultiplier" text="将游戏为新刷新的劫匪队伍随机出的规模乘以该倍率。[默认：1.00 = 不变]" />
-		<string id="adjban_name_LooterCountMultiplier" text="劫匪队伍数量倍率" />
-		<string id="adjban_hint_LooterCountMultiplier" text="将游戏在地图上维持的劫匪队伍数量乘以该倍率。[默认：1.00 = 不变]" />
-		<string id="adjban_name_LooterMinParties" text="劫匪队伍最小数量" />
-		<string id="adjban_hint_LooterMinParties" text="在地图上至少保持该数量的劫匪队伍。缺少的队伍由游戏自身的劫匪刷新机制生成（夜间，分布在城镇和村庄周围）。[默认：0 = 关闭]" />
-		<string id="adjban_name_LooterDailyGrowth" text="劫匪每日增长" />
-		<string id="adjban_hint_LooterDailyGrowth" text="每支存活的劫匪队伍的平均每日增长。每日增长量随机，到达增长最大规模（默认为队伍规模上限）即停止。被击败的队伍会由一支新的小队伍取代。[默认：0% = 关闭]" />
-		<string id="adjban_name_LooterGrowthMaxSize" text="劫匪增长最大规模" />
-		<string id="adjban_hint_LooterGrowthMaxSize" text="劫匪队伍每日增长停止时的队伍规模。超过队伍规模上限的队伍移动更慢，如需保持速度，请同时提高规模上限倍率。[默认：0 = 队伍规模上限]" />
-		<string id="adjban_name_HideoutBanditSizeMultiplier" text="巢穴强盗队伍规模倍率" />
-		<string id="adjban_hint_HideoutBanditSizeMultiplier" text="将游戏为每个拥有巢穴的强盗阵营新刷新的队伍随机出的规模乘以该倍率。首领队伍不受影响。[默认：1.00 = 不变]" />
-		<string id="adjban_name_HideoutBanditMinParties" text="每个强盗阵营的最小队伍数量" />
-		<string id="adjban_hint_HideoutBanditMinParties" text="为每个拥有巢穴的强盗阵营至少保持该数量的队伍。缺少的队伍由游戏自身的强盗刷新机制在该阵营的巢穴周围生成。[默认：0 = 关闭]" />
-		<string id="adjban_name_HideoutBanditDailyGrowth" text="巢穴强盗每日增长" />
-		<string id="adjban_hint_HideoutBanditDailyGrowth" text="每支存活的巢穴强盗队伍的平均每日增长，包括在巢穴内休整的队伍。每日增长量随机，到达增长最大规模（默认为队伍规模上限）即停止。[默认：0% = 关闭]" />
-		<string id="adjban_name_HideoutBanditGrowthMaxSize" text="巢穴强盗增长最大规模" />
-		<string id="adjban_hint_HideoutBanditGrowthMaxSize" text="巢穴强盗队伍每日增长停止时的队伍规模。超过队伍规模上限的队伍移动更慢，如需保持速度，请同时提高规模上限倍率。[默认：0 = 队伍规模上限]" />
-		<string id="adjban_name_DeserterSizeMultiplier" text="逃兵队伍规模倍率" />
-		<string id="adjban_hint_DeserterSizeMultiplier" text="将战斗后形成的逃兵队伍的规模乘以该倍率。[默认：1.00 = 不变]" />
-		<string id="adjban_name_DeserterCountMultiplier" text="逃兵队伍数量倍率" />
-		<string id="adjban_hint_DeserterCountMultiplier" text="将逃兵队伍的最大数量乘以该倍率（原版为 50）。逃兵仍然只会在战斗后出现。[默认：1.00 = 不变]" />
-		<string id="adjban_name_NavalSizeMultiplier" text="海盗队伍规模倍率" />
-		<string id="adjban_hint_NavalSizeMultiplier" text="将新刷新的海上强盗队伍（战帆 DLC 的海盗）的船员规模乘以该倍率。其数量和刷新点仍由游戏控制。[默认：1.00 = 不变]" />
-		<string id="adjban_name_CreatureSizeMultiplier" text="生物队伍规模倍率" />
-		<string id="adjban_hint_CreatureSizeMultiplier" text="将大型模组按自身规则刷新的队伍（例如蜘蛛和巨魔）的规模乘以该倍率。其数量仍由该大型模组控制。[默认：1.00 = 不变]" />
-		<string id="adjban_name_MaxHideoutsMultiplier" text="每个阵营巢穴上限倍率" />
-		<string id="adjban_hint_MaxHideoutsMultiplier" text="将每个强盗阵营可拥有的活跃巢穴数量乘以该倍率（原版为 9）。巢穴越多，强盗队伍也越多。[默认：1.00 = 不变]" />
-		<string id="adjban_name_PartiesAroundHideoutMultiplier" text="巢穴周围队伍数量倍率" />
-		<string id="adjban_hint_PartiesAroundHideoutMultiplier" text="将每个活跃巢穴周围游荡的强盗队伍数量乘以该倍率（原版为 3）。[默认：1.00 = 不变]" />
-		<string id="adjban_name_PartiesInHideoutMultiplier" text="巢穴内队伍数量倍率" />
-		<string id="adjban_hint_PartiesInHideoutMultiplier" text="将一个巢穴内可休整的强盗队伍数量乘以该倍率（原版为 3）。[默认：1.00 = 不变]" />
-		<string id="adjban_name_FirstFightCapMultiplier" text="巢穴首战兵力上限倍率" />
-		<string id="adjban_hint_FirstFightCapMultiplier" text="将巢穴首战中强盗的最大数量乘以该倍率（原版为 22 至 33，随你的进度提高）。[默认：1.00 = 不变]" />
-		<string id="adjban_name_BossFightCapMultiplier" text="巢穴首领战兵力上限倍率" />
-		<string id="adjban_hint_BossFightCapMultiplier" text="将巢穴首领战中强盗的最大数量乘以该倍率（原版为 6 至 11，随你的进度提高）。[默认：1.00 = 不变]" />
-		<string id="adjban_name_InitialHideouts" text="每个阵营初始巢穴数" />
-		<string id="adjban_hint_InitialHideouts" text="新战役开始时每个强盗阵营的活跃巢穴数量（原版为 7）。仅影响新战役。[默认：0 = 使用游戏数值]" />
-		<string id="adjban_name_PartiesToInfest" text="占据巢穴所需队伍数" />
-		<string id="adjban_hint_PartiesToInfest" text="巢穴内必须有多少支强盗队伍才算被占据（原版为 2）。[默认：0 = 使用游戏数值]" />
-		<string id="adjban_name_FirstFightSharePercent" text="首战强盗比例（%）" />
-		<string id="adjban_hint_FirstFightSharePercent" text="巢穴中的强盗在第一阶段参战的百分比（原版为 80）。[默认：0 = 使用游戏数值]" />
-		<string id="adjban_name_MinBanditTroopsInMission" text="巢穴任务中强盗最小数量" />
-		<string id="adjban_hint_MinBanditTroopsInMission" text="巢穴任务中强盗的最小数量（原版为 10）。[默认：0 = 使用游戏数值]" />
-		<string id="adjban_name_PlayerSneakInMin" text="潜入时玩家兵力：下限" />
-		<string id="adjban_hint_PlayerSneakInMin" text="潜入巢穴时玩家兵力的下限（原版为 25）。[默认：0 = 使用游戏数值]" />
-		<string id="adjban_name_PlayerSneakInMax" text="潜入时玩家兵力：上限" />
-		<string id="adjban_hint_PlayerSneakInMax" text="潜入巢穴时玩家兵力的上限（原版为 40，不含技能加成）。[默认：0 = 使用游戏数值]" />
-		<string id="adjban_name_PlayerAssaultMin" text="强攻时玩家兵力：下限" />
-		<string id="adjban_hint_PlayerAssaultMin" text="直接强攻巢穴时玩家兵力的下限（原版为 8）。[默认：0 = 使用游戏数值]" />
-		<string id="adjban_name_PlayerAssaultMax" text="强攻时玩家兵力：上限" />
-		<string id="adjban_hint_PlayerAssaultMax" text="直接强攻巢穴时玩家兵力的上限（原版为 15，不含技能加成）。[默认：0 = 使用游戏数值]" />
+		<string id="adjban_name_BanditPartySizeMultiplier" text="强盗队伍规模倍率" />
+		<string id="adjban_hint_BanditPartySizeMultiplier" text="调整所有强盗队伍规模。仅影响新生成队伍。过高数值可能降低性能并影响游戏体验。[默认：1.00]" />
+		<string id="adjban_name_DesertBanditMultiplier" text="沙漠强盗队伍规模倍率" />
+		<string id="adjban_hint_DesertBanditMultiplier" text="调整沙漠强盗队伍规模。仅影响新生成队伍。[默认：1.00]" />
+		<string id="adjban_name_SteppeBanditMultiplier" text="草原强盗队伍规模倍率" />
+		<string id="adjban_hint_SteppeBanditMultiplier" text="调整草原强盗队伍规模。仅影响新生成队伍。[默认：1.00]" />
+		<string id="adjban_name_ForestBanditMultiplier" text="森林强盗队伍规模倍率" />
+		<string id="adjban_hint_ForestBanditMultiplier" text="调整森林强盗队伍规模。仅影响新生成队伍。[默认：1.00]" />
+		<string id="adjban_name_MountainBanditMultiplier" text="山地强盗队伍规模倍率" />
+		<string id="adjban_hint_MountainBanditMultiplier" text="调整山地强盗队伍规模。仅影响新生成队伍。[默认：1.00]" />
+		<string id="adjban_name_LooterMultiplier" text="劫匪队伍规模倍率" />
+		<string id="adjban_hint_LooterMultiplier" text="调整劫匪队伍规模。仅影响新生成队伍。[默认：1.00]" />
+		<string id="adjban_name_DeserterMultiplier" text="逃兵队伍规模倍率" />
+		<string id="adjban_hint_DeserterMultiplier" text="调整逃兵队伍规模。仅影响新生成队伍。[默认：1.00]" />
+		<string id="adjban_name_SeaRaiderMultiplier" text="海掠者队伍规模倍率" />
+		<string id="adjban_hint_SeaRaiderMultiplier" text="调整海掠者队伍规模。仅影响新生成队伍。[默认：1.00]" />
+		<string id="adjban_name_NorthernPirateMultiplier" text="北方海盗队伍规模倍率" />
+		<string id="adjban_hint_NorthernPirateMultiplier" text="调整北方海盗队伍规模。仅影响新生成队伍。[默认：1.00]" />
+		<string id="adjban_name_SouthernPirateMultiplier" text="南方海盗队伍规模倍率" />
+		<string id="adjban_hint_SouthernPirateMultiplier" text="调整南方海盗队伍规模。仅影响新生成队伍。[默认：1.00]" />
+		<string id="adjban_name_BanditPartySizeLimit" text="强盗队伍规模上限（影响移动速度）" />
+		<string id="adjban_hint_BanditPartySizeLimit" text="不会导致强盗逃散，但超过上限会降低队伍速度。提高上限可减少或消除惩罚。[默认：20]" />
+		<string id="adjban_name_MaxNumLooterParties" text="劫匪队伍最大数量" />
+		<string id="adjban_format_Parties" text="0 支队伍" />
+		<string id="adjban_hint_MaxNumLooterParties" text="限制世界地图上劫匪队伍总数。若想让劫匪多于游戏自身生成的数量，请提高最小数量。[默认：270]" />
+		<string id="adjban_name_MinNumLooterParties" text="劫匪队伍最小数量" />
+		<string id="adjban_hint_MinNumLooterParties" text="确保世界地图上至少存在该数量的劫匪队伍。[默认：0]" />
+		<string id="adjban_name_MaxNumDeserterParties" text="逃兵队伍最大数量" />
+		<string id="adjban_hint_MaxNumDeserterParties" text="限制世界地图上逃兵队伍总数。[默认：50]" />
+		<string id="adjban_name_MinNumDeserterParties" text="逃兵队伍最小数量" />
+		<string id="adjban_hint_MinNumDeserterParties" text="逃兵只会在战斗后出现，无法让游戏主动生成；此数值仅用于队伍报告。[默认：0]" />
+		<string id="adjban_name_MaxNumBanditParties" text="其他强盗队伍最大数量" />
+		<string id="adjban_hint_MaxNumBanditParties" text="限制其他强盗（不含劫匪、海掠者和海盗）队伍总数。[默认：54]" />
+		<string id="adjban_name_MaxNumDesertBanditParties" text="沙漠强盗队伍最大数量" />
+		<string id="adjban_hint_MaxNumDesertBanditParties" text="限制世界地图上沙漠强盗队伍总数。[默认：54]" />
+		<string id="adjban_name_MinNumDesertBanditParties" text="沙漠强盗队伍最小数量" />
+		<string id="adjban_hint_MinNumDesertBanditParties" text="确保世界地图上至少存在该数量的沙漠强盗队伍。[默认：0]" />
+		<string id="adjban_name_MaxNumSteppeBanditParties" text="草原强盗队伍最大数量" />
+		<string id="adjban_hint_MaxNumSteppeBanditParties" text="限制世界地图上草原强盗队伍总数。[默认：54]" />
+		<string id="adjban_name_MinNumSteppeBanditParties" text="草原强盗队伍最小数量" />
+		<string id="adjban_hint_MinNumSteppeBanditParties" text="确保世界地图上至少存在该数量的草原强盗队伍。[默认：0]" />
+		<string id="adjban_name_MaxNumForestBanditParties" text="森林强盗队伍最大数量" />
+		<string id="adjban_hint_MaxNumForestBanditParties" text="限制世界地图上森林强盗队伍总数。[默认：54]" />
+		<string id="adjban_name_MinNumForestBanditParties" text="森林强盗队伍最小数量" />
+		<string id="adjban_hint_MinNumForestBanditParties" text="确保世界地图上至少存在该数量的森林强盗队伍。[默认：0]" />
+		<string id="adjban_name_MaxNumMountainBanditParties" text="山地强盗队伍最大数量" />
+		<string id="adjban_hint_MaxNumMountainBanditParties" text="限制世界地图上山地强盗队伍总数。[默认：54]" />
+		<string id="adjban_name_MinNumMountainBanditParties" text="山地强盗队伍最小数量" />
+		<string id="adjban_hint_MinNumMountainBanditParties" text="确保世界地图上至少存在该数量的山地强盗队伍。[默认：0]" />
+		<string id="adjban_name_MaxNumSeaRaiderParties" text="海掠者队伍最大数量" />
+		<string id="adjban_hint_MaxNumSeaRaiderParties" text="限制世界地图上海掠者队伍总数。[默认：54]" />
+		<string id="adjban_name_MinNumSeaRaiderParties" text="海掠者队伍最小数量" />
+		<string id="adjban_hint_MinNumSeaRaiderParties" text="确保世界地图上至少存在该数量的海掠者队伍。[默认：0]" />
+		<string id="adjban_name_MaxNumNorthernPirateParties" text="北方海盗队伍最大数量" />
+		<string id="adjban_hint_MaxNumNorthernPirateParties" text="限制世界地图上北方海盗队伍总数。游戏中每个海盗刷新区域最多只有一支队伍。[默认：54]" />
+		<string id="adjban_name_MinNumNorthernPirateParties" text="北方海盗队伍最小数量" />
+		<string id="adjban_hint_MinNumNorthernPirateParties" text="确保世界地图上至少存在该数量的北方海盗队伍。[默认：0]" />
+		<string id="adjban_name_MaxNumSouthernPirateParties" text="南方海盗队伍最大数量" />
+		<string id="adjban_hint_MaxNumSouthernPirateParties" text="限制世界地图上南方海盗队伍总数。游戏中每个海盗刷新区域最多只有一支队伍。[默认：54]" />
+		<string id="adjban_name_MinNumSouthernPirateParties" text="南方海盗队伍最小数量" />
+		<string id="adjban_hint_MinNumSouthernPirateParties" text="确保世界地图上至少存在该数量的南方海盗队伍。[默认：0]" />
+		<string id="adjban_group_Hideouts" text="巢穴" />
+		<string id="adjban_name_InitialHideoutsPerFaction" text="每个派系初始巢穴数量" />
+		<string id="adjban_format_Hideouts" text="0 个巢穴" />
+		<string id="adjban_hint_InitialHideoutsPerFaction" text="战役开始时每个强盗派系的巢穴数量。[默认：7]" />
+		<string id="adjban_name_MaxHideoutsPerFaction" text="每个派系巢穴最大数量" />
+		<string id="adjban_hint_MaxHideoutsPerFaction" text="每个强盗派系可拥有的巢穴上限。[默认：9]" />
+		<string id="adjban_name_MinPartiesToInfestHideout" text="巢穴滋生所需最少队伍数" />
+		<string id="adjban_hint_MinPartiesToInfestHideout" text="使巢穴被滋生所需的最少强盗队伍数。[默认：2]" />
+		<string id="adjban_name_MaxPartiesAroundHideout" text="巢穴周边队伍最大数量" />
+		<string id="adjban_hint_MaxPartiesAroundHideout" text="在巢穴周边游荡的强盗队伍最大数量。[默认：3]" />
+		<string id="adjban_name_MaxPartiesInHideout" text="巢穴内队伍最大数量" />
+		<string id="adjban_hint_MaxPartiesInHideout" text="巢穴内可存在的强盗队伍最大数量。[默认：3]" />
+		<string id="adjban_name_MaxTroopCountFirstFight" text="首战最大兵力 - 系数" />
+		<string id="adjban_hint_MaxTroopCountFirstFight" text="巢穴首战兵力上限倍率。设为 0 表示无限制。[默认：1.0]" />
+		<string id="adjban_name_MaxTroopCountBossFight" text="头目战最大兵力 - 系数" />
+		<string id="adjban_hint_MaxTroopCountBossFight" text="巢穴头目战兵力上限倍率。设为 0 表示无限制。[默认：1.0]" />
+		<string id="adjban_name_SpawnPercFirstFight" text="首战生成比例" />
+		<string id="adjban_hint_SpawnPercFirstFight" text="巢穴总兵力中在首战阶段刷新的比例。[默认：80%]" />
+		<string id="adjban_name_MinBanditTroopsHideoutMission" text="巢穴任务中强盗最小兵力" />
+		<string id="adjban_format_Troops" text="0 名士兵" />
+		<string id="adjban_hint_MinBanditTroopsHideoutMission" text="巢穴任务中敌军最小兵力。[默认：10]" />
+		<string id="adjban_name_MaxPlayerTroopsHideoutSneakInMission" text="巢穴潜入任务玩家最大兵力" />
+		<string id="adjban_hint_MaxPlayerTroopsHideoutSneakInMission" text="选择“潜入”时，玩家可携带的最大兵力。[默认：40]" />
+		<string id="adjban_name_MaxPlayerTroopsHideoutAssaultMission" text="巢穴强攻任务玩家最大兵力" />
+		<string id="adjban_hint_MaxPlayerTroopsHideoutAssaultMission" text="选择“强攻”时，玩家可携带的最大兵力。[默认：15]" />
 		<string id="adjban_name_EnableLogging" text="启用日志记录" />
-		<string id="adjban_hint_EnableLogging" text="将调试信息写入 %USERPROFILE%\Documents\Mount and Blade II Bannerlord\Configs\ModLogs\AdjustableBandits.log。[默认：关闭]" />
-		<string id="adjban_name_GetPartyDetails" text="获取队伍详情" />
-		<string id="adjban_hint_ShowBanditReport" text="显示当前战役中每个强盗阵营的分组、队伍数量和平均规模，并将游戏数值与实际生效的数值并列显示。同时指出各阵营单独设置文件的位置。" />
-		<string id="adjban_content_GetPartyDetails" text="获取详情" />
+		<string id="adjban_hint_EnableLogging" text="将调试信息写入 %USERPROFILE%\\Documents\\Mount and Blade II Bannerlord\\Configs\\ModLogs\\AdjustableBandits.log。[默认：关闭]" />
+		<string id="adjban_group_Actions" text="操作" />
+		<string id="adjban_name_ResetSettingsFromJsonDefaults" text="从 JSON 重置设置" />
+		<string id="adjban_hint_ResetSettingsFromJsonDefaults" text="从 ModuleData/adjustablebandits.defaults.json 加载并应用设置，重新打开 MCM 后可看到更新值。" />
+		<string id="adjban_content_ResetSettingsFromJsonDefaults" text="从 JSON 重置" />
 		<string id="adjban_name_RemoveBanditParties" text="移除所有强盗队伍" />
-		<string id="adjban_hint_RemoveBanditParties" text="从当前游戏中移除所有强盗队伍。此操作无法撤销。" />
+		<string id="adjban_hint_RemoveBanditParties" text="从当前游戏中移除所有强盗队伍，无法撤销！" />
 		<string id="adjban_content_RemoveBanditParties" text="移除强盗队伍" />
 		<string id="adjban_name_RemoveHideouts" text="移除所有巢穴" />
-		<string id="adjban_hint_RemoveHideouts" text="从当前游戏中移除所有巢穴。此操作无法撤销。" />
+		<string id="adjban_hint_RemoveHideouts" text="从当前游戏中移除所有巢穴，无法撤销！" />
 		<string id="adjban_content_RemoveHideouts" text="移除巢穴" />
-		<string id="adjban_name_ResetToDefaults" text="将所有设置重置为默认值" />
-		<string id="adjban_hint_ResetToDefaults" text="将此配置的每项设置恢复为默认值（倍率 1.00，固定数值 0 = 游戏数值，增长与最小数量关闭）并保存。重新打开模组选项即可看到更新后的数值。各阵营单独设置文件不会被更改。" />
-		<string id="adjban_content_ResetToDefaults" text="重置为默认值" />
+		<string id="adjban_name_GetPartyDetails" text="获取队伍详情" />
+		<string id="adjban_hint_GetPartyDetails" text="显示各强盗阵营队伍总数与平均规模，并将每支队伍规模写入日志。" />
+		<string id="adjban_content_GetPartyDetails" text="获取详情" />
 		<string id="adjban_text_NeedCampaign" text="请先载入一个战役。" />
 		<string id="adjban_text_ReportTitle" text="强盗队伍详情" />
 		<string id="adjban_ok" text="确定" />
 		<string id="adjban_inquiryTitle_RemoveBandits" text="正在移除强盗…" />
-		<string id="adjban_inquiryText_RemoveBandits" text="是否移除所有强盗队伍？&#xA;此操作无法撤销！" />
+		<string id="adjban_inquiryText_RemoveBandits" text="是否移除所有强盗队伍？此操作无法撤销！" />
 		<string id="adjban_inquiryTitle_RemoveHideouts" text="正在移除巢穴…" />
-		<string id="adjban_inquiryText_RemoveHideouts" text="是否移除所有巢穴？&#xA;此操作无法撤销！" />
+		<string id="adjban_inquiryText_RemoveHideouts" text="是否移除所有巢穴？此操作无法撤销！" />
 		<string id="adjban_yes" text="是" />
 		<string id="adjban_no" text="否" />
-		<string id="adjban_inquiryTitle_ResetToDefaults" text="重置设置" />
-		<string id="adjban_inquiryText_ResetToDefaults" text="是否将此配置下 Adjustable Bandits 的所有设置恢复为默认值？" />
-		<string id="adjban_text_ResetDone" text="Adjustable Bandits：设置已重置为默认值。重新打开模组选项即可查看。" />
-		<string id="adjban_text_SizeLimitFactor" text="Adjustable Bandits" />
+		<string id="adjban_name_LooterMinimumFillRate" text="劫匪最低数量补充速度（每个夜间小时）" />
+		<string id="adjban_hint_LooterMinimumFillRate" text="模组补充到劫匪队伍最低数量的速度。夜间每小时（22:00 至 02:00，共四小时）：生成队伍数 =（最低数量 - 地图上的队伍数）x 此百分比。示例：最低 200，地图上 100，7% -&gt; 7、7、6、6 支队伍，一夜约补充缺口的 25%。16% 每夜约补充一半缺口，44% 约 90%，100% 在第一个小时全部补齐。仅在最低数量大于 0 时生效。[默认：7%]" />
+		<string id="adjban_name_BanditMinimumFillRate" text="强盗最低数量补充速度（每个夜间小时）" />
+		<string id="adjban_hint_BanditMinimumFillRate" text="模组补充到每个拥有藏身处的强盗派系最低队伍数量的速度。夜间每小时（22:00 至 02:00，共四小时），每个派系：生成队伍数 =（最低数量 - 地图上的队伍数）x 此百分比。示例：最低 40，地图上 20，10% -&gt; 每小时 2 支队伍，一夜约补充缺口的 34%。16% 每夜约补充一半缺口，44% 约 90%，100% 在第一个小时全部补齐。仅对最低数量大于 0 的派系生效。[默认：10%]" />
 	</strings>
 </base>

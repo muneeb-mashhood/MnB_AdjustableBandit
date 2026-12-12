@@ -1,4 +1,4 @@
-﻿using Helpers;
+using Helpers;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -26,20 +26,21 @@ namespace AdjustableBandits
 	{
 		public BanditGroup Group;
 		public float SizeMultiplier;
-		public float CountMultiplier;
 		public int MinParties;
+		/// <summary>Maximum number of parties; -1 where the mod does not limit the faction.</summary>
+		public int MaxParties;
 		public float DailyGrowth;
 		/// <summary>Size at which growth stops; 0 means the party size limit.</summary>
 		public int GrowthMaxSize;
-		/// <summary>Hard party size limit; 0 means the game's own limit.</summary>
+		/// <summary>Party size limit in troops; 0 means the game's own limit.</summary>
 		public int SizeLimit;
 
 		public static readonly ClanTuning Neutral = new ClanTuning
 		{
 			Group = BanditGroup.None,
 			SizeMultiplier = 1f,
-			CountMultiplier = 1f,
 			MinParties = 0,
+			MaxParties = -1,
 			DailyGrowth = 0f
 		};
 	}
@@ -58,9 +59,6 @@ namespace AdjustableBandits
 		{
 			public BanditGroup? Group;
 			public bool Ignore;
-			public float? SizeMultiplier;
-			public float? CountMultiplier;
-			public int? MinParties;
 			public float? DailyGrowthPercent;
 			public int? GrowthMaxSize;
 			public int? SizeLimit;
@@ -105,6 +103,21 @@ namespace AdjustableBandits
 			return AdjustableBanditsDensityModel.GetBaseLooterCap(clan) > 0 ? BanditGroup.Looters : BanditGroup.Creatures;
 		}
 
+		/// <summary>The group in effect: the override file's, else the one detected from game flags. None when ignored.</summary>
+		public static BanditGroup GetGroup(Clan clan)
+		{
+			if (clan == null || !clan.IsBanditFaction)
+				return BanditGroup.None;
+			if (clan.StringId != null && overrides.TryGetValue(clan.StringId, out var clanOverride))
+			{
+				if (clanOverride.Ignore)
+					return BanditGroup.None;
+				if (clanOverride.Group.HasValue)
+					return clanOverride.Group.Value;
+			}
+			return ClassifyByFlags(clan);
+		}
+
 		public static ClanTuning GetTuning(Clan clan)
 		{
 			var tuning = ClanTuning.Neutral;
@@ -119,42 +132,51 @@ namespace AdjustableBandits
 
 			var settings = AdjustableBandits.GetSettings();
 			tuning.Group = clanOverride?.Group ?? ClassifyByFlags(clan);
-			tuning.SizeLimit = settings.BanditPartySizeLimit;
-			switch (tuning.Group)
+
+			// The settings screen has one block per faction of the base game and War Sails; every other
+			// bandit faction (an overhaul's, for example) uses the "other bandits" values.
+			switch ((clan.StringId ?? "").ToLowerInvariant())
 			{
-				case BanditGroup.Looters:
-					tuning.SizeMultiplier = settings.LooterSizeMultiplier;
-					tuning.CountMultiplier = settings.LooterCountMultiplier;
-					tuning.MinParties = settings.LooterMinParties;
-					tuning.DailyGrowth = settings.LooterDailyGrowth;
-					tuning.GrowthMaxSize = settings.LooterGrowthMaxSize;
+				case LooterClanId:
+					Set(ref tuning, settings.LooterMultiplier, settings.NumberOfMinimumLooterParties, settings.NumberOfMaximumLooterParties);
 					break;
-				case BanditGroup.HideoutBandits:
-					tuning.SizeMultiplier = settings.HideoutBanditSizeMultiplier;
-					tuning.MinParties = settings.HideoutBanditMinParties;
-					tuning.DailyGrowth = settings.HideoutBanditDailyGrowth;
-					tuning.GrowthMaxSize = settings.HideoutBanditGrowthMaxSize;
+				case DeserterClanId:
+					Set(ref tuning, settings.DeserterMultiplier, settings.NumberOfMinimumDeserterParties, settings.NumberOfMaximumDeserterParties);
 					break;
-				case BanditGroup.Deserters:
-					tuning.SizeMultiplier = settings.DeserterSizeMultiplier;
-					tuning.CountMultiplier = settings.DeserterCountMultiplier;
+				case "desert_bandits":
+					Set(ref tuning, settings.DesertBanditMultiplier, settings.NumberOfMinimumDesertBanditParties, settings.NumberOfMaximumDesertBanditParties);
 					break;
-				case BanditGroup.Naval:
-					tuning.SizeMultiplier = settings.NavalSizeMultiplier;
+				case "steppe_bandits":
+					Set(ref tuning, settings.SteppeBanditMultiplier, settings.NumberOfMinimumSteppeBanditParties, settings.NumberOfMaximumSteppeBanditParties);
 					break;
-				case BanditGroup.Creatures:
-					tuning.SizeMultiplier = settings.CreatureSizeMultiplier;
+				case "forest_bandits":
+					Set(ref tuning, settings.ForestBanditMultiplier, settings.NumberOfMinimumForestBanditParties, settings.NumberOfMaximumForestBanditParties);
+					break;
+				case "mountain_bandits":
+					Set(ref tuning, settings.MountainBanditMultiplier, settings.NumberOfMinimumMountainBanditParties, settings.NumberOfMaximumMountainBanditParties);
+					break;
+				case "sea_raiders":
+					Set(ref tuning, settings.SeaRaiderMultiplier, settings.NumberOfMinimumSeaRaiderParties, settings.NumberOfMaximumSeaRaiderParties);
+					break;
+				case "northern_pirates":
+					Set(ref tuning, settings.NorthernPirateMultiplier, settings.NumberOfMinimumNorthernPirateParties, settings.NumberOfMaximumNorthernPirateParties);
+					break;
+				case "southern_pirates":
+					Set(ref tuning, settings.SouthernPirateMultiplier, settings.NumberOfMinimumSouthernPirateParties, settings.NumberOfMaximumSouthernPirateParties);
+					break;
+				default:
+					Set(ref tuning, settings.BanditMultiplier, 0, settings.NumberOfMaximumBanditParties);
 					break;
 			}
 
+			// Creatures of an overhaul are spawned by that overhaul's own rules; only their size is adjusted.
+			if (tuning.Group == BanditGroup.Creatures)
+				tuning.MaxParties = -1;
+			else
+				tuning.SizeLimit = settings.BanditPartySizeLimit;
+
 			if (clanOverride != null)
 			{
-				if (clanOverride.SizeMultiplier.HasValue)
-					tuning.SizeMultiplier = clanOverride.SizeMultiplier.Value;
-				if (clanOverride.CountMultiplier.HasValue)
-					tuning.CountMultiplier = clanOverride.CountMultiplier.Value;
-				if (clanOverride.MinParties.HasValue)
-					tuning.MinParties = clanOverride.MinParties.Value;
 				if (clanOverride.DailyGrowthPercent.HasValue)
 					tuning.DailyGrowth = clanOverride.DailyGrowthPercent.Value / 100f;
 				if (clanOverride.SizeLimit.HasValue)
@@ -164,7 +186,7 @@ namespace AdjustableBandits
 			}
 
 			tuning.SizeMultiplier = Clamp(tuning.SizeMultiplier, 0.01f, 100f, 1f);
-			tuning.CountMultiplier = Clamp(tuning.CountMultiplier, 0f, 100f, 1f);
+
 			tuning.DailyGrowth = Clamp(tuning.DailyGrowth, 0f, 1f, 0f);
 			if (tuning.MinParties < 0)
 				tuning.MinParties = 0;
@@ -180,7 +202,16 @@ namespace AdjustableBandits
 				tuning.DailyGrowth = 0f;
 				tuning.GrowthMaxSize = 0;
 			}
+			if (tuning.MaxParties >= 0 && tuning.MinParties > tuning.MaxParties)
+				tuning.MinParties = tuning.MaxParties;
 			return tuning;
+		}
+
+		private static void Set(ref ClanTuning tuning, float sizeMultiplier, int minParties, int maxParties)
+		{
+			tuning.SizeMultiplier = sizeMultiplier;
+			tuning.MinParties = minParties;
+			tuning.MaxParties = maxParties < 0 ? 0 : maxParties;
 		}
 
 		private static float Clamp(float value, float min, float max, float fallback)
@@ -248,9 +279,6 @@ namespace AdjustableBandits
 					["detectedGroup"] = ClassifyByFlags(clan).ToString(),
 					["group"] = null,
 					["ignore"] = false,
-					["sizeMultiplier"] = null,
-					["countMultiplier"] = null,
-					["minParties"] = null,
 					["dailyGrowthPercent"] = null,
 					["growthMaxSize"] = null,
 					["sizeLimit"] = null
@@ -263,11 +291,11 @@ namespace AdjustableBandits
 
 			try
 			{
-				root["_help"] = "One entry per bandit faction of this profile. A null value means 'use the group setting from the mod options'. " +
+				root["_help"] = "Advanced, optional. One entry per bandit faction of this profile; size multiplier, minimum and maximum parties are set in the mod options. " +
 					"group: Looters, HideoutBandits, Deserters, Naval or Creatures (null = detected automatically). " +
 					"ignore: true makes the mod leave that faction's parties alone. " +
-					"countMultiplier only applies to Looters and Deserters; minParties, dailyGrowthPercent and growthMaxSize (0 = party size limit) only to Looters and HideoutBandits. " +
-					"sizeLimit is the party size limit in troops for that faction (0 = the game's own limit). " +
+					"dailyGrowthPercent (null = no growth) and growthMaxSize (0 = party size limit) only apply to Looters and HideoutBandits. " +
+					"sizeLimit is the party size limit in troops for that faction (null = the limit from the mod options). " +
 					"Changes are read when a campaign is loaded.";
 				Directory.CreateDirectory(Path.GetDirectoryName(path));
 				File.WriteAllText(path, root.ToString(Formatting.Indented));
@@ -283,9 +311,6 @@ namespace AdjustableBandits
 			var result = new ClanOverride
 			{
 				Ignore = entry.Value<bool?>("ignore") ?? false,
-				SizeMultiplier = entry.Value<float?>("sizeMultiplier"),
-				CountMultiplier = entry.Value<float?>("countMultiplier"),
-				MinParties = entry.Value<int?>("minParties"),
 				DailyGrowthPercent = entry.Value<float?>("dailyGrowthPercent"),
 				GrowthMaxSize = entry.Value<int?>("growthMaxSize"),
 				SizeLimit = entry.Value<int?>("sizeLimit")

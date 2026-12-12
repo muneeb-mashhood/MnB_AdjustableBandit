@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.0.0 - 2026-12-12
+Brings back the settings and the settings screen of 1.3, running on the 2.0 engine for Bannerlord 1.5.7. Settings from 2.0 and 1.x are not carried over.
+
+- The settings screen is the one from 1.3 again: Looters, Bandits, Deserters, Sea Raiders & Pirates, Hideouts, Logs and Actions, with a size multiplier, minimum parties and maximum parties per faction.
+- Hideout settings and the bandit party size limit are plain numbers that are applied as set: initial and maximum hideouts, parties to infest, parties around and inside a hideout, first fight share, minimum bandits in the mission, maximum player troops for sneak-in and assault. Only the party size settings and the two hideout fight troop factors are multipliers, as in 1.3.
+- Defaults are the base game's values (War Sails' where it differs), so a fresh install plays like the base game: size multipliers 1.00, no minimums, 270 looter and 50 deserter parties, 54 per bandit faction, 7 / 9 hideouts, 2 / 3 / 3 parties, 80% first fight share, 40 / 15 player troops, size limit 20.
+- "Reset settings from defaults JSON" is back. The JSON file is created with the defaults on first use.
+- Maximum parties never destroys parties: looters are capped where the game counts them, deserters and pirates through the game's own limit, and factions with hideouts stop spawning at the maximum.
+- Removed the 2.0 group multipliers and the "0 = game value" settings. Daily growth is no longer on the settings screen; it stays available per faction in the advanced file.
+- New: "Looter Minimum Fill Rate" and "Bandit Minimum Fill Rate" (1 to 100%, defaults 7% and 10%) set how fast the minimum number of parties is filled each night hour.
+- New guide page with every setting, the calculations and a comparison with the base game: https://muneeb-mashhood.github.io/MnB_AdjustableBandit/
+- German and Simplified Chinese texts of the 1.3 screen restored and corrected.
 ## 2.0.0.0 - 2026-12-04
 Rebuilt for Bannerlord 1.5.7. Settings from 1.x are not carried over.
 

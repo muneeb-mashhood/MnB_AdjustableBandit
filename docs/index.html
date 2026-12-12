@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjustable Bandits: guide and comparison with the base game</title>
+<meta name="description" content="How to use the Adjustable Bandits mod for Mount &amp; Blade II: Bannerlord: every setting, the calculations behind it, and how it compares to the base game.">
+<style>
+  :root { color-scheme: light dark; }
+  .viz-root {
+    --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10); --series-1: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --series-1: #338ced;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root {
+    min-height: 100vh; background: var(--page); color: var(--text-primary);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px 16px 48px;
+  }
+  main { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; font-weight: 650; }
+  h2 { font-size: 17px; margin: 0 0 6px; font-weight: 650; }
+  h3 { font-size: 14.5px; margin: 14px 0 6px; font-weight: 650; }
+  p { margin: 0 0 12px; }
+  a { color: var(--series-1); }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  .lede { color: var(--text-secondary); max-width: 76ch; }
+  .toc { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; margin-top: 10px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 16px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 10px 0; }
+  .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 13px; padding: 5px 11px; border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--axis); }
+  .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+  .seg button:focus-visible { outline: 2px solid var(--series-1); outline-offset: -2px; }
+  .ctl-label { font-size: 13px; color: var(--text-secondary); margin-right: 6px; }
+  .chart-wrap { position: relative; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  svg .endlabel { fill: var(--text-primary); }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .axisline { stroke: var(--axis); stroke-width: 1; }
+  .band { fill: var(--grid); opacity: 0.55; }
+  .line { fill: none; stroke: var(--series-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .dot { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
+  .cross { stroke: var(--axis); stroke-width: 1; stroke-dasharray: 3 3; }
+  .tip {
+    position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--axis); border-radius: 8px;
+    padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); min-width: 190px; display: none; z-index: 2;
+  }
+  .tip .t-head { font-weight: 650; margin-bottom: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  details summary { cursor: pointer; font-weight: 650; }
+  .note { color: var(--text-secondary); font-size: 13.5px; }
+  .eq { background: var(--page); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-weight: 600; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+  <h1>Adjustable Bandits</h1>
+  <p class="lede">A mod for Mount &amp; Blade II: Bannerlord that lets you set how many bandit parties roam the map, how large they are, and how hideouts behave.
+    Every setting starts at the game's own value, so installing the mod changes nothing until you move a slider.</p>
+  <p class="note">Version 2.1 for Bannerlord 1.5.7 ·
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3663333289">Steam Workshop</a> ·
+    <a href="https://www.nexusmods.com/mountandblade2bannerlord/mods/10012">Nexus Mods</a> ·
+    <a href="https://github.com/muneeb-mashhood/MnB_AdjustableBandit">Source on GitHub</a></p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#start">Getting started</a>
+    <a href="#compare">Mod vs base game</a>
+    <a href="#calc">Calculations</a>
+    <a href="#fill">Minimum fill rate chart</a>
+    <a href="#settings">All settings</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#compat">Compatibility</a>
+  </nav>
+
+  <section class="card" id="start">
+    <h2>Getting started</h2>
+    <ol>
+      <li>Subscribe on the Steam Workshop. Harmony and Mod Configuration Menu (MCM) are required and must load before this mod.</li>
+      <li>Load order: put Adjustable Bandits below War Sails and below any overhaul (TAOM, The Old Realms). Launchers do this automatically for those three.</li>
+      <li>In the game, open <b>Options → Mod Options → Adjustable Bandits</b>.</li>
+      <li>Change what you want and press Done. Changes apply straight away, no restart needed.</li>
+    </ol>
+    <p class="note">Settings affect parties that spawn from then on. Parties already on the map keep their size, and the mod never destroys parties to meet a maximum.
+      Use <b>Get Party Details</b> in the Actions group to see the current numbers per faction.</p>
+  </section>
+
+  <section class="card" id="compare">
+    <h2>The mod compared to the base game</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Area</th><th>Base game</th><th>Mod at default settings</th><th>What the mod lets you change</th></tr></thead>
+      <tbody>
+        <tr><td>Party size</td><td>From the faction's template, for example 6 to 15 looters</td><td>Same</td><td>A multiplier per faction, 0.01 to 100</td></tr>
+        <tr><td>Looter parties</td><td>Up to 7 per infested hideout, at most 270 (300 with War Sails)</td><td>Same</td><td>A lower cap, or a guaranteed minimum above what the game creates</td></tr>
+        <tr><td>Bandit parties per faction</td><td>Fill the faction's hideouts, about 54 at most (60 with War Sails)</td><td>Same</td><td>A maximum and a guaranteed minimum per faction</td></tr>
+        <tr><td>Deserters</td><td>Appear after battles, at most 50</td><td>Same</td><td>A lower or higher cap and their size</td></tr>
+        <tr><td>Hideouts per faction</td><td>7 at the start, 9 at most (8 and 10 with War Sails)</td><td>Same</td><td>Both numbers</td></tr>
+        <tr><td>Hideout occupation</td><td>2 parties make a hideout active; 3 parties inside, 3 around</td><td>Same</td><td>All three numbers</td></tr>
+        <tr><td>Hideout fights</td><td>First fight 22 to 33 bandits, boss fight 6 to 11, growing with your progress</td><td>Same</td><td>A factor on each cap, the share of bandits in the first fight, and the minimum number of bandits</td></tr>
+        <tr><td>Your troops in a hideout</td><td>40 when sneaking in, 15 when assaulting, plus perk bonus</td><td>Same</td><td>Both numbers, 1 to 100</td></tr>
+        <tr><td>Speed of large bandit parties</td><td>Slower above 20 troops</td><td>Same</td><td>The size at which the penalty starts</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">With an overhaul loaded, the mod's numbers replace the overhaul's own. If an overhaul uses other values and you want to keep them, enter them in the settings; Get Party Details shows the overhaul's value next to the value in effect.</p>
+  </section>
+
+  <section class="card" id="calc">
+    <h2>How it works: the calculations</h2>
+
+    <h3>1. Party size</h3>
+    <p class="eq">New party size = each troop type in the party × Party Size Multiplier</p>
+    <p>Fractions are rounded up or down at random, so small groups scale correctly on average. Below 1.00 troops are removed at random and at least one always remains. The multiplier is applied once, when the party spawns.</p>
+    <p class="note">Example: a looter party of 12 with multiplier 2.00 becomes 24; with 7.26 it becomes about 87.</p>
+
+    <h3>2. How many looters the game creates</h3>
+    <p class="eq">Looter limit = the smaller of (infested hideouts × 7) and Maximum Number of Looter Parties</p>
+    <p>The maximum is a cap only: raising it does not create more looters, because the first number still applies. To have more, use the minimum.</p>
+
+    <h3>3. Minimum number of parties</h3>
+    <p class="eq">Each hour of the night: parties spawned = (minimum − parties on the map) × fill rate</p>
+    <p>Night is 22:00 to 02:00, four hours. The rate is <b>Looter Minimum Fill Rate</b> for looters and <b>Bandit Minimum Fill Rate</b> for each faction that owns hideouts. Because every hour works on the gap that is left, the batches shrink as the minimum comes closer. The game's own spawner does the spawning, so new parties get normal gold, food and orders: looters near towns and villages, bandits near their own hideouts.</p>
+    <p class="note">Example: minimum 200, 147 on the map, rate 50%: 27, then 9, then 3 parties. Deserters only appear after battles, so their minimum cannot be enforced.</p>
+
+    <h3>4. Maximum number of parties</h3>
+    <p>For a faction that owns hideouts the game stops spawning new parties once the faction has reached its maximum. Existing parties are never removed. Pirates come from War Sails, one per pirate spawn area; their maximum can lower that number but not raise it.</p>
+
+    <h3>5. Hideouts</h3>
+    <ul>
+      <li><b>Initial / Maximum Hideouts per Faction:</b> how many hideouts a faction has active at campaign start and at most.</li>
+      <li><b>Minimum Parties to Infest Hideout:</b> a hideout becomes active once this many parties are inside.</li>
+      <li><b>Maximum Parties in / around Hideout:</b> how many parties rest inside and patrol nearby.</li>
+    </ul>
+
+    <h3>6. Hideout fights</h3>
+    <p class="eq">First fight cap = 11 × (2 + progress) × factor, so 22 to 33 at factor 1.0<br>Boss fight cap = (1 + 5 × (1 + progress)) × factor, so 6 to 11 at factor 1.0</p>
+    <p>"Progress" runs from 0 to 1 as your character advances. A factor of 0 removes the cap. <b>Spawn Percentage in First Fight</b> is the share of the hideout's bandits that take part in the first fight (80% by default); the rest wait with the boss. <b>Minimum Bandit Troops in Hideout Mission</b> tops up small hideouts.</p>
+    <p class="note">Example: factor 2.5 on the first fight gives 55 to 82 bandits.</p>
+
+    <h3>7. Your troops in a hideout</h3>
+    <p class="eq">Troops you may bring = the setting + perk bonus</p>
+    <p>40 for the sneak-in mission and 15 for the assault by default. The Small Unit Tactics perk still adds its bonus.</p>
+
+    <h3>8. Bandit Party Size Limit</h3>
+    <p>This is the party size above which a bandit party counts as oversized and moves slower. It does not cap the size. If you multiply party sizes, raise it so large parties stay as fast as before.</p>
+  </section>
+
+  <section class="card" id="fill">
+    <h2>Minimum fill rate: how fast the map fills up</h2>
+    <p>The chart plays four nights with a minimum of 200 parties, starting from 100. Pick a fill rate and how many parties are lost during each day (to lords, caravans and you) to see whether the minimum holds.</p>
+    <div class="controls">
+      <div><span class="ctl-label">Fill rate per night hour</span><span class="seg" id="seg-rate"></span></div>
+      <div><span class="ctl-label">Parties lost per day</span><span class="seg" id="seg-loss"></span></div>
+    </div>
+    <div class="chart-wrap" id="fill-wrap">
+      <svg id="fill-chart" viewBox="0 0 940 380" role="img" aria-label="Line chart of the number of parties on the map over four nights for the chosen fill rate"></svg>
+      <div class="tip" id="fill-tip"></div>
+    </div>
+    <p class="note" id="fill-caption" style="margin:8px 0 0"></p>
+    <details style="margin-top:10px">
+      <summary>Share of the gap closed in one night, by rate</summary>
+      <div class="scroll" style="margin-top:10px"><table id="fill-table"></table></div>
+    </details>
+  </section>
+
+  <section class="card" id="settings">
+    <h2>All settings: what they change and when to use them</h2>
+    <h3>Per faction: Looters, Bandits, Deserters, Sea Raiders &amp; Pirates</h3>
+    <p class="note">Each faction of the base game and War Sails has its own block. Every other bandit faction, such as those of an overhaul, uses the "other bandits" values in the Bandits group.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Setting</th><th class="num">Default</th><th>What it changes in the game</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td>Party Size Multiplier</td><td class="num">1.00</td><td>Size of newly spawned parties of that faction.</td><td>Early fights are too easy or too hard. 0.50 for a gentle start, 2.00 and up for a dangerous map.</td></tr>
+        <tr><td>Minimum Number of Parties</td><td class="num">0</td><td>The mod keeps at least this many parties on the map. Works for looters and factions that own hideouts.</td><td>The map feels empty, or bandits are hunted down faster than they return.</td></tr>
+        <tr><td>Maximum Number of Parties</td><td class="num">270 looters, 50 deserters, 54 others</td><td>New parties stop appearing above this number.</td><td>There are too many of one faction, or performance suffers.</td></tr>
+        <tr><td>Looter / Bandit Minimum Fill Rate</td><td class="num">7% / 10%</td><td>How fast the mod closes the gap to the minimum each night hour.</td><td>The minimum is not reached because parties are lost faster than they are replaced. 30 to 50% holds it firmly.</td></tr>
+        <tr><td>Bandit Party Size Limit</td><td class="num">20</td><td>Size above which bandit parties move slower.</td><td>You raised size multipliers and large parties should keep their speed.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Hideouts</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Setting</th><th class="num">Default</th><th>What it changes in the game</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td>Initial Hideouts per Faction</td><td class="num">7</td><td>Active hideouts per faction when a campaign starts.</td><td>You want fewer or more bandits from day one. New campaigns only.</td></tr>
+        <tr><td>Maximum Hideouts per Faction</td><td class="num">9</td><td>Most hideouts a faction can have active. Also limits looters (7 per infested hideout).</td><td>You want a lasting higher or lower bandit presence.</td></tr>
+        <tr><td>Minimum Parties to Infest Hideout</td><td class="num">2</td><td>Parties needed inside before a hideout becomes active.</td><td>Lower it so hideouts appear sooner; raise it so they are rarer.</td></tr>
+        <tr><td>Maximum Parties in / around Hideout</td><td class="num">3 / 3</td><td>Parties resting inside and patrolling near a hideout.</td><td>You want fuller hideouts or busier surroundings.</td></tr>
+        <tr><td>Maximum Troop Count in First Fight / Boss Fight: Factor</td><td class="num">1.0 / 1.0</td><td>Multiplies the cap on bandits in each hideout fight. 0 removes the cap.</td><td>Hideout fights are too small for your party, or too large.</td></tr>
+        <tr><td>Spawn Percentage in First Fight</td><td class="num">80%</td><td>Share of the hideout's bandits in the first fight; the rest join the boss.</td><td>You want a tougher boss fight (lower it) or a tougher first fight.</td></tr>
+        <tr><td>Minimum Bandit Troops in Hideout Mission</td><td class="num">10</td><td>Fewest bandits a hideout mission has.</td><td>Hideouts are often nearly empty.</td></tr>
+        <tr><td>Maximum Player Troops in Sneak-In / Assault Mission</td><td class="num">40 / 15</td><td>Troops you may bring, before perk bonus.</td><td>You raised the bandit numbers and need more troops to match.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Actions and Logs</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Setting</th><th>What it does</th><th>Use it when</th></tr></thead>
+      <tbody>
+        <tr><td>Get Party Details</td><td>Lists every bandit faction with its party count and sizes, and the game's values next to the values in effect.</td><td>You want to see what your settings did.</td></tr>
+        <tr><td>Reset settings from defaults JSON</td><td>Sets everything back to the values in the mod's defaults file, which you can edit to keep your own preset.</td><td>You want to start over.</td></tr>
+        <tr><td>Remove all bandit parties / hideouts</td><td>Removes them from the map after a confirmation. Cannot be undone.</td><td>You tested extreme values and want a clean map.</td></tr>
+        <tr><td>Enable Logging</td><td>Writes what the mod does to a log file. No effect on the game.</td><td>Something looks wrong and you want to report it.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="recipes">
+    <h2>Recipes: which configuration for which goal</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>You want</th><th>Set</th></tr></thead>
+      <tbody>
+        <tr><td>A gentler early game</td><td>Looter Party Size Multiplier 0.50; Maximum Number of Looter Parties 100.</td></tr>
+        <tr><td>A dangerous world</td><td>Size multipliers 2.00; looter minimum 250 with maximum 300; fill rates 30%; Bandit Party Size Limit 40.</td></tr>
+        <tr><td>More looters than the game creates</td><td>Raise the looter minimum (and the maximum with it), and the looter fill rate to 30% or more.</td></tr>
+        <tr><td>Bigger hideout battles</td><td>First fight factor 2.5, boss fight factor 2.0, Maximum Player Troops 60 / 30.</td></tr>
+        <tr><td>Fewer bandits for performance</td><td>Lower the maximums per faction and Maximum Hideouts per Faction.</td></tr>
+        <tr><td>Keep an overhaul's own hideout rules</td><td>Press Get Party Details, then enter the overhaul's values shown there.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="compat">
+    <h2>Compatibility</h2>
+    <ul>
+      <li><b>War Sails:</b> supported. Defaults follow its higher numbers (300 looter parties, 8 and 10 hideouts), and sea raiders and pirates have their own settings.</li>
+      <li><b>TAOM, The Old Realms and other overhauls:</b> the mod works on top of the bandit rules that are loaded. Their extra bandit factions use the "other bandits" values; creature bands only use the size multiplier and keep the overhaul's own spawning.</li>
+      <li><b>Per-faction file:</b> for each overhaul the mod writes a file listing every faction it found. There a single faction can get its own size limit, a daily growth, another group, or be left alone entirely.</li>
+      <li><b>Saves:</b> safe to add to a running campaign.</li>
+    </ul>
+    <p class="note">Based on the original <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2896450980">Adjustable Bandits</a> by <a href="https://steamcommunity.com/profiles/76561197969125530">Syrus</a>, continued with the author's permission. Game values are from the game files of Bannerlord 1.5.7.</p>
+  </section>
+</main>
+</div>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fillSeg(segId, values, selected, suffix, onPick) {
+    var seg = document.getElementById(segId);
+    values.forEach(function (v) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = v + suffix;
+      b.setAttribute('aria-pressed', v === selected ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(seg.querySelectorAll('button'), function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        onPick(v);
+      });
+      seg.appendChild(b);
+    });
+  }
+
+  var MIN = 200, START = 100, NIGHTS = 4, HOURS = 4;
+  var state = { rate: 7, loss: 0 };
+  var svg = document.getElementById('fill-chart'), tip = document.getElementById('fill-tip'), wrap = document.getElementById('fill-wrap');
+  var W = 940, H = 380, M = { l: 52, r: 120, t: 16, b: 44 };
+  var PW = W - M.l - M.r, PH = H - M.t - M.b;
+  var YMAX = 220;
+
+  // One point per step: start, then each night hour; the day's losses are taken between nights.
+  function simulate() {
+    var pts = [{ label: 'Start', value: START, night: 0 }], n = START;
+    for (var night = 1; night <= NIGHTS; night++) {
+      if (night > 1) {
+        n = Math.max(0, n - state.loss);
+        pts.push({ label: 'Day ' + night + ', after losses', value: n, night: 0 });
+      }
+      for (var h = 1; h <= HOURS; h++) {
+        n += Math.round(Math.max(0, MIN - n) * state.rate / 100);
+        pts.push({ label: 'Night ' + night + ', hour ' + h, value: n, night: night });
+      }
+    }
+    return pts;
+  }
+
+  function draw() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var pts = simulate(), last = pts.length - 1;
+    var x = function (i) { return M.l + i / last * PW; };
+    var y = function (v) { return M.t + PH - v / YMAX * PH; };
+
+    // shade the night hours
+    var i = 0;
+    while (i <= last) {
+      if (pts[i].night > 0) {
+        var j = i;
+        while (j < last && pts[j + 1].night === pts[i].night) j++;
+        var x0 = x(i - 1), x1 = x(j);
+        svg.appendChild(el('rect', { x: x0, y: M.t, width: x1 - x0, height: PH, 'class': 'band' }));
+        svg.appendChild(el('text', { x: (x0 + x1) / 2, y: M.t + PH + 19, 'text-anchor': 'middle' }, 'Night ' + pts[i].night));
+        i = j + 1;
+      } else i++;
+    }
+    for (var t = 0; t <= YMAX; t += 50) {
+      svg.appendChild(el('line', { x1: M.l, x2: M.l + PW, y1: y(t), y2: y(t), 'class': t === 0 ? 'axisline' : 'gridline' }));
+      svg.appendChild(el('text', { x: M.l - 8, y: y(t) + 4, 'text-anchor': 'end' }, String(t)));
+    }
+    svg.appendChild(el('text', { x: M.l + PW / 2, y: H - 4, 'text-anchor': 'middle' }, 'Shaded: the four night hours in which the mod spawns'));
+    svg.appendChild(el('line', { x1: M.l, x2: M.l + PW, y1: y(MIN), y2: y(MIN), 'class': 'cross' }));
+    svg.appendChild(el('text', { x: M.l + PW + 8, y: y(MIN) + 4 }, 'Minimum ' + MIN));
+
+    var d = '';
+    pts.forEach(function (p, k) { d += (k === 0 ? 'M' : 'L') + x(k).toFixed(1) + ' ' + y(p.value).toFixed(1); });
+    svg.appendChild(el('path', { d: d, 'class': 'line' }));
+    var end = pts[last].value, labelY = y(end) + 4;
+    if (Math.abs(labelY - (y(MIN) + 4)) < 15) labelY = y(MIN) + 20;
+    svg.appendChild(el('circle', { cx: x(last), cy: y(end), r: 4, 'class': 'dot' }));
+    svg.appendChild(el('text', { x: x(last) + 8, y: labelY, 'class': 'endlabel' }, end + ' parties'));
+
+    var cross = el('line', { y1: M.t, y2: M.t + PH, 'class': 'cross', visibility: 'hidden' });
+    var dot = el('circle', { r: 4.5, 'class': 'dot', visibility: 'hidden' });
+    svg.appendChild(cross); svg.appendChild(dot);
+    var hit = el('rect', { x: M.l - 6, y: M.t, width: PW + 12, height: PH, fill: 'transparent' });
+    svg.appendChild(hit);
+    function show(evt) {
+      var r = svg.getBoundingClientRect();
+      var px = (evt.clientX - r.left) / r.width * W;
+      var k = Math.max(0, Math.min(last, Math.round((px - M.l) / PW * last)));
+      cross.setAttribute('x1', x(k)); cross.setAttribute('x2', x(k)); cross.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', x(k)); dot.setAttribute('cy', y(pts[k].value)); dot.setAttribute('visibility', 'visible');
+      var gained = k > 0 ? pts[k].value - pts[k - 1].value : 0;
+      tip.innerHTML = '<div class="t-head">' + pts[k].label + '</div>' + pts[k].value + ' parties' +
+        (k > 0 ? ' (' + (gained >= 0 ? '+' : '') + gained + ')' : '');
+      tip.style.display = 'block';
+      var wr = wrap.getBoundingClientRect();
+      var left = evt.clientX - wr.left + 14;
+      if (left + tip.offsetWidth > wr.width) left = evt.clientX - wr.left - tip.offsetWidth - 14;
+      tip.style.left = Math.max(0, left) + 'px';
+      tip.style.top = Math.max(0, evt.clientY - wr.top - tip.offsetHeight - 10) + 'px';
+    }
+    function hide() { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); tip.style.display = 'none'; }
+    hit.addEventListener('pointermove', show);
+    hit.addEventListener('pointerdown', show);
+    hit.addEventListener('pointerleave', hide);
+
+    var afterFirst = 0;
+    pts.forEach(function (p) { if (p.night === 1) afterFirst = p.value; });
+    var text = 'At ' + state.rate + '% per night hour the map goes from ' + START + ' to ' + afterFirst + ' parties in the first night';
+    text += state.loss > 0
+      ? ', and with ' + state.loss + ' parties lost each day it stands at ' + end + ' after the fourth night. '
+      : ', and reaches ' + end + ' after the fourth night. ';
+    text += end >= MIN - 5 ? 'The minimum of ' + MIN + ' holds.' : 'The minimum of ' + MIN + ' is not reached; a higher rate is needed.';
+    document.getElementById('fill-caption').textContent = text;
+  }
+
+  var rows = '<thead><tr><th class="num">Fill rate</th><th class="num">Gap closed in one night</th><th>Example: gap of 100 parties, spawned per hour</th></tr></thead><tbody>';
+  [7, 10, 16, 25, 44, 50, 100].forEach(function (r) {
+    var gap = 100, parts = [];
+    for (var h = 0; h < HOURS; h++) { var s = Math.round(gap * r / 100); parts.push(s); gap -= s; }
+    rows += '<tr><td class="num">' + r + '%</td><td class="num">' + Math.round((1 - Math.pow(1 - r / 100, HOURS)) * 100) + '%</td><td>' + parts.join(', ') + '</td></tr>';
+  });
+  document.getElementById('fill-table').innerHTML = rows + '</tbody>';
+
+  fillSeg('seg-rate', [7, 10, 16, 25, 50, 100], 7, '%', function (v) { state.rate = v; draw(); });
+  fillSeg('seg-loss', [0, 20, 45], 0, '', function (v) { state.loss = v; draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

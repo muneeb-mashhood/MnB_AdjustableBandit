@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +8,6 @@ using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Roster;
 using TaleWorlds.Core;
-using TaleWorlds.Localization;
 
 namespace AdjustableBandits
 {
@@ -18,8 +17,7 @@ namespace AdjustableBandits
 		private static readonly HashSet<MethodBase> PatchedSizeLimitMethods = new HashSet<MethodBase>();
 		private static Harmony harmony;
 
-		/// <summary>True when looter counts are scaled inside the game's own limit calculation.</summary>
-		internal static bool LooterLimitPatched { get; private set; }
+
 
 		public static void Initialize()
 		{
@@ -32,17 +30,21 @@ namespace AdjustableBandits
 			// that event, so their roster is scaled on the way in.
 			TryPatch(AccessTools.Method(typeof(DesertersCampaignBehavior), "SpawnDesertersParty"), prefix: nameof(SpawnDesertersParty_Prefix));
 
-			// Looter count: the game takes the lower of a hideout-based limit and the model's cap. Scaling the
-			// combined result is the only way a multiplier has an effect whichever of the two is lower.
-			LooterLimitPatched = TryPatch(
+			// Looter count: the game takes the lower of a hideout-based limit and the model's number; the
+			// maximum from the settings caps that result.
+			TryPatch(
 				AccessTools.Method(typeof(BanditSpawnCampaignBehavior), "GetCurrentLimitForLooters"),
 				postfix: nameof(GetCurrentLimitForLooters_Postfix));
+
+			// Hideout bandits have no count the game asks a model for, so their maximum stops the spawn itself.
+			TryPatch(
+				AccessTools.Method(typeof(BanditSpawnCampaignBehavior), "SpawnBanditParty"),
+				prefix: nameof(SpawnBanditParty_Prefix));
 		}
 
 		/// <summary>
 		/// Patches the party size limit of whichever model is active in the running campaign. The outermost
-		/// implementation is patched, so the multiplier lands on top of the base game's and any overhaul's
-		/// own calculation exactly once.
+		/// implementation is patched, so the limit from the settings is the final word.
 		/// </summary>
 		public static void PatchActiveSizeLimitModel()
 		{
@@ -60,7 +62,7 @@ namespace AdjustableBandits
 					.FirstOrDefault(m => m.Name == "GetPartyMemberSizeLimit" && m.ReturnType == typeof(ExplainedNumber));
 				if (method == null)
 				{
-					AdjustableBandits.LogError($"patch: '{model.GetType().FullName}' has no GetPartyMemberSizeLimit; the size limit multiplier is inactive.");
+					AdjustableBandits.LogError($"patch: '{model.GetType().FullName}' has no GetPartyMemberSizeLimit; the size limit setting is inactive.");
 					return;
 				}
 
@@ -131,13 +133,28 @@ namespace AdjustableBandits
 			try
 			{
 				var tuning = BanditClans.GetTuning(clan);
-				if (tuning.Group == BanditGroup.Looters)
-					__result = AdjustableBanditsDensityModel.Scale(__result, tuning.CountMultiplier, 0);
+				if (tuning.Group == BanditGroup.Looters && tuning.MaxParties >= 0 && __result > tuning.MaxParties)
+					__result = tuning.MaxParties;
 			}
 			catch (Exception exc)
 			{
 				AdjustableBandits.LogError($"count: looter limit failed: {exc}");
 			}
+		}
+
+		private static bool SpawnBanditParty_Prefix(Clan __0)
+		{
+			try
+			{
+				var tuning = BanditClans.GetTuning(__0);
+				if (tuning.Group == BanditGroup.HideoutBandits && tuning.MaxParties >= 0 && __0.WarPartyComponents.Count >= tuning.MaxParties)
+					return false;
+			}
+			catch (Exception exc)
+			{
+				AdjustableBandits.LogError($"count: bandit maximum failed: {exc}");
+			}
+			return true;
 		}
 
 		private static void GetPartyMemberSizeLimit_Postfix(PartyBase __0, ref ExplainedNumber __result)
@@ -153,26 +170,13 @@ namespace AdjustableBandits
 				if (tuning.Group == BanditGroup.None)
 					return;
 
-				// A hard limit replaces whatever the game or overhaul calculated; the multiplier then
-				// applies to it the same way it applies to the game's own number.
+				// The limit from the settings (or the per-faction file) replaces whatever the game calculated.
 				if (tuning.SizeLimit > 0)
 					__result = new ExplainedNumber(tuning.SizeLimit, false, null);
-
-				var settings = AdjustableBandits.GetSettings();
-				var factor = settings.SizeLimitMultiplier;
-				if (float.IsNaN(factor) || factor <= 0f)
-					factor = 1f;
-
-				if (settings.SizeLimitFollowsPartySize && tuning.SizeMultiplier > 1f)
-					factor *= tuning.SizeMultiplier;
-
-				if (Math.Abs(factor - 1f) < 0.0005f)
-					return;
-				__result.AddFactor(factor - 1f, new TextObject("{=adjban_text_SizeLimitFactor}Adjustable Bandits"));
 			}
 			catch (Exception exc)
 			{
-				AdjustableBandits.LogError($"limit: size limit multiplier failed: {exc}");
+				AdjustableBandits.LogError($"limit: size limit failed: {exc}");
 			}
 		}
 	}

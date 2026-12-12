@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
@@ -58,8 +58,8 @@ namespace AdjustableBandits
 					var extras = new List<string>();
 					if (Math.Abs(tuning.SizeMultiplier - 1f) > 0.0005f)
 						extras.Add($"size x{tuning.SizeMultiplier:0.00}");
-					if (Math.Abs(tuning.CountMultiplier - 1f) > 0.0005f)
-						extras.Add($"count x{tuning.CountMultiplier:0.00}");
+					if (tuning.MaxParties >= 0)
+						extras.Add($"max {tuning.MaxParties}");
 					if (tuning.SizeLimit > 0)
 						extras.Add($"size limit {tuning.SizeLimit}");
 					if (tuning.MinParties > 0)
