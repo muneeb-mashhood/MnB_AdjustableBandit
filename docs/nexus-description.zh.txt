@@ -1,0 +1,124 @@
+[center][size=6][b]Adjustable Bandits（可调强盗）[/b][/size][/center]
+自由设定地图上强盗队伍的数量、规模，以及巢穴的各项规则。
+
+[b]所有设置的初始值都是游戏原版数值。[/b]安装后不会有任何变化，直到你自己调整滑块。
+
+适用于 Bannerlord 1.5.7。兼容 War Sails、TAOM 和 The Old Realms。
+
+[b]完整指南（含计算说明和图表，英文）：[/b][url=https://muneeb-mashhood.github.io/MnB_AdjustableBandit/]muneeb-mashhood.github.io/MnB_AdjustableBandit[/url]
+
+[line]
+
+[size=4][b]前置需求[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu v5[/url]
+[/list]
+加载顺序：放在 War Sails 和任何大型整合模组之后。
+
+[size=4][b]快速上手[/b][/size]
+[list=1]
+[*]安装本模组和两个前置模组。
+[*]在游戏中打开 选项 > 模组选项 > Adjustable Bandits。
+[*]修改你想要的设置并确认。无需重启。
+[/list]
+设置只影响之后生成的队伍。地图上已有的队伍保持原有规模，模组也不会为了满足最大数量而删除队伍。
+
+[line]
+
+[size=4][b]各派系设置[/b][/size]
+劫匪、逃兵、沙漠、草原、森林和山地强盗、海掠者和海盗各有独立的设置。整合模组新增的强盗派系使用“其他强盗”的数值。
+[list]
+[*][b]队伍规模倍率：[/b]新生成队伍的规模。1.00 为原版规模，2.00 为两倍。
+[*][b]队伍最小数量：[/b]模组会让地图上至少保持这么多队伍。适用于劫匪和拥有巢穴的派系。
+[*][b]队伍最大数量：[/b]超过该数量后不再生成新队伍。
+[*][b]劫匪 / 强盗最低数量补充速度：[/b]补足到最小数量的速度（默认 7% 和 10%）。
+[*][b]强盗队伍规模上限：[/b]超过该规模的强盗队伍移动变慢。它不会限制队伍规模。
+[/list]
+
+[size=4][b]最小数量如何生效[/b][/size]
+每个夜间小时（22:00 至 02:00）：[b]生成队伍数 =（最小数量 - 地图上的队伍数）x 补充速度[/b]
+
+队伍由游戏自身的生成机制创建，因此拥有正常的金钱、食物和行动指令。
+[list]
+[*][b]补充速度 | 一夜补足的缺口[/b]
+[*][b]7%:[/b] 25%
+[*][b]16%:[/b] 50%
+[*][b]44%:[/b] 90%
+[*][b]100%:[/b] 第一个小时全部补足
+[/list]
+想要比原版更多的劫匪，请提高最小数量。最大数量只是上限：游戏本身每个被占据的巢穴最多生成 7 支劫匪队伍。
+
+[size=4][b]巢穴[/b][/size]
+[list]
+[*][b]每个派系初始 / 最大巢穴数量：[/b]7 和 9（有 War Sails 时为 8 和 10）。
+[*][b]巢穴滋生所需最少队伍数：[/b]2。
+[*][b]巢穴内 / 周边队伍最大数量：[/b]3 和 3。
+[*][b]首战 / 头目战最大兵力 - 系数：[/b]乘以游戏的上限（22 至 33 人和 6 至 11 人）。0 表示取消上限。
+[*][b]首战生成比例：[/b]80%。其余的与头目一起等待。
+[*][b]巢穴任务中强盗最小兵力：[/b]10。
+[*][b]巢穴潜入 / 强攻任务玩家最大兵力：[/b]40 和 15，另加技能加成。
+[/list]
+
+[size=4][b]操作[/b][/size]
+[list]
+[*][b]获取队伍详情：[/b]显示各派系的队伍数量和规模，以及游戏原值和当前生效值。
+[*][b]从 JSON 重置设置：[/b]恢复为模组默认文件中的数值，你可以编辑该文件保存自己的预设。
+[*][b]移除所有强盗队伍 / 巢穴：[/b]需要确认。
+[*][b]启用日志记录：[/b]用于排查问题。
+[/list]
+
+[line]
+
+[size=4][b]配置示例[/b][/size]
+[list]
+[*][b]更轻松的前期：[/b]劫匪队伍规模倍率 0.50，劫匪队伍最大数量 100。
+[*][b]危险的世界：[/b]规模倍率 2.00，劫匪最小数量 250、最大数量 300，补充速度 30%，强盗队伍规模上限 40。
+[*][b]更大的巢穴战斗：[/b]首战系数 2.5，头目战系数 2.0，玩家兵力 60 / 30。
+[/list]
+
+[size=4][b]兼容性[/b][/size]
+[list]
+[*][b]War Sails：[/b]已支持，海掠者和海盗有各自的默认值和设置。
+[*][b]TAOM、The Old Realms 及其他整合模组：[/b]本模组在已加载的强盗规则之上运行。你设置的数值会替换整合模组自己的数值；“获取队伍详情”会同时显示两者。
+[*]整合模组中的[b]怪物队伍[/b]只使用规模倍率。
+[*]可以加入进行中的存档。1.x 和 2.0 的设置不会沿用。
+[/list]
+语言：英语、德语、简体中文。
+
+[line]
+
+[size=4][b]链接[/b][/size]
+[b]本模组[/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3663333289]steamcommunity.com/sharedfiles/filedetails/?id=3663333289[/url]
+[*]GitHub：[url=https://github.com/muneeb-mashhood/MnB_AdjustableBandit]github.com/muneeb-mashhood/MnB_AdjustableBandit[/url]
+[*]Nexus Mods：[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]nexusmods.com/mountandblade2bannerlord/mods/10012[/url]
+[*]指南：[url=https://muneeb-mashhood.github.io/MnB_AdjustableBandit/]muneeb-mashhood.github.io/MnB_AdjustableBandit[/url]
+[/list]
+
+[b]原版模组，作者 [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url][/b]
+[list]
+[*]Steam 创意工坊：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2896450980]steamcommunity.com/sharedfiles/filedetails/?id=2896450980[/url]
+[*]GitHub：[url=https://github.com/XT-0xFF/MBAdjustableBandits]github.com/XT-0xFF/MBAdjustableBandits[/url]
+[*]Nexus Mods：[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6599]nexusmods.com/mountandblade2bannerlord/mods/6599[/url]
+[/list]
+
+[b]我的另一个模组：Adjustable Leveling[/b]
+[list]
+[*]Steam 创意工坊：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3665042349]steamcommunity.com/sharedfiles/filedetails/?id=3665042349[/url]
+[*]GitHub：[url=https://github.com/muneeb-mashhood/MnB_AdjustableLeveling]github.com/muneeb-mashhood/MnB_AdjustableLeveling[/url]
+[*]Nexus Mods：[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10043]nexusmods.com/mountandblade2bannerlord/mods/10043[/url]
+[/list]
+
+[size=4][b]致谢[/b][/size]
+[list]
+[*][b][url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url]（GitHub 上的 XT-0xFF）：[/b]原版模组、设计和代码。
+[*][b]我：[/b]适配当前游戏版本，支持 War Sails 和整合模组，并持续维护。
+[/list]
+
+[size=4][b]声明[/b][/size]
+原版模组并非我所有。本项目的基础全部归功于原作者 [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url]。此版本经作者许可继续更新，以便模组能在最新游戏版本上运行。
+
+[size=4][b]反馈[/b][/size]
+欢迎提出建议、想法和错误报告。祝你打造出自己想要的世界！

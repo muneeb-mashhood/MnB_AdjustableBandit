@@ -1,0 +1,124 @@
+[center][size=6][b]Adjustable Bandits[/b][/size][/center]
+Set how many bandit parties roam the map, how large they are, and how hideouts behave.
+
+[b]Every setting starts at the game's own value.[/b] Installing the mod changes nothing until you move a slider.
+
+Built for Bannerlord 1.5.7. Works with War Sails, TAOM and The Old Realms.
+
+[b]Full guide with calculations and a chart:[/b] [url=https://muneeb-mashhood.github.io/MnB_AdjustableBandit/]muneeb-mashhood.github.io/MnB_AdjustableBandit[/url]
+
+[line]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu v5[/url]
+[/list]
+Load order: below War Sails and below any overhaul.
+
+[size=4][b]Getting started[/b][/size]
+[list=1]
+[*]Install this mod and the two requirements.
+[*]In the game, open Options > Mod Options > Adjustable Bandits.
+[*]Change what you want and press Done. No restart needed.
+[/list]
+Settings affect parties that spawn from then on. Parties already on the map keep their size, and parties are never destroyed to meet a maximum.
+
+[line]
+
+[size=4][b]Per faction[/b][/size]
+Looters, deserters, desert, steppe, forest and mountain bandits, sea raiders and pirates each have their own block. Bandit factions of an overhaul use the "other bandits" values.
+[list]
+[*][b]Party Size Multiplier:[/b] size of newly spawned parties. 1.00 is the game's size, 2.00 doubles it.
+[*][b]Minimum Number of Parties:[/b] the mod keeps at least this many on the map. Works for looters and for factions that own hideouts.
+[*][b]Maximum Number of Parties:[/b] new parties stop appearing above this number.
+[*][b]Looter / Bandit Minimum Fill Rate:[/b] how fast the gap to the minimum is closed (7% and 10% by default).
+[*][b]Bandit Party Size Limit:[/b] the size above which bandit parties move slower. It does not cap the size.
+[/list]
+
+[size=4][b]How the minimum works[/b][/size]
+Each night hour (22:00 to 02:00): [b]parties spawned = (minimum - parties on the map) x fill rate[/b]
+
+The game's own spawner creates them, so they get normal gold, food and orders.
+[list]
+[*][b]Fill rate | Gap closed in one night[/b]
+[*][b]7%:[/b] 25%
+[*][b]16%:[/b] 50%
+[*][b]44%:[/b] 90%
+[*][b]100%:[/b] all, in the first hour
+[/list]
+To have more looters than the game creates, raise the minimum. The maximum is only a cap: the game itself creates at most 7 looter parties per infested hideout.
+
+[size=4][b]Hideouts[/b][/size]
+[list]
+[*][b]Initial / Maximum Hideouts per Faction:[/b] 7 and 9 (8 and 10 with War Sails).
+[*][b]Minimum Parties to Infest Hideout:[/b] 2.
+[*][b]Maximum Parties in / around Hideout:[/b] 3 and 3.
+[*][b]Maximum Troop Count in First Fight / Boss Fight - Factor:[/b] multiplies the game's caps (22 to 33 and 6 to 11 bandits). 0 removes the cap.
+[*][b]Spawn Percentage in First Fight:[/b] 80%. The rest wait with the boss.
+[*][b]Minimum Bandit Troops in Hideout Mission:[/b] 10.
+[*][b]Maximum Player Troops in Sneak-In / Assault Mission:[/b] 40 and 15, plus perk bonus.
+[/list]
+
+[size=4][b]Actions[/b][/size]
+[list]
+[*][b]Get Party Details:[/b] party count and sizes per faction, and the game's values next to the values in effect.
+[*][b]Reset settings from defaults JSON:[/b] back to the values in the mod's defaults file, which you can edit to keep your own preset.
+[*][b]Remove all bandit parties / hideouts:[/b] with confirmation.
+[*][b]Enable Logging[/b] for troubleshooting.
+[/list]
+
+[line]
+
+[size=4][b]Examples[/b][/size]
+[list]
+[*][b]Gentler early game:[/b] Looter Party Size Multiplier 0.50, maximum looter parties 100.
+[*][b]Dangerous world:[/b] size multipliers 2.00, looter minimum 250 with maximum 300, fill rates 30%, Bandit Party Size Limit 40.
+[*][b]Bigger hideout battles:[/b] first fight factor 2.5, boss fight factor 2.0, player troops 60 / 30.
+[/list]
+
+[size=4][b]Compatibility[/b][/size]
+[list]
+[*][b]War Sails:[/b] supported, with its own defaults and settings for sea raiders and pirates.
+[*][b]TAOM, The Old Realms, other overhauls:[/b] the mod works on top of the bandit rules that are loaded. The numbers you set replace the overhaul's own; Get Party Details shows both.
+[*][b]Creature bands[/b] of an overhaul only use the size multiplier.
+[*]Safe to add to a running campaign. Settings from 1.x and 2.0 are not carried over.
+[/list]
+Languages: English, German, Simplified Chinese.
+
+[line]
+
+[size=4][b]Links[/b][/size]
+[b]This mod[/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3663333289]steamcommunity.com/sharedfiles/filedetails/?id=3663333289[/url]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableBandit]github.com/muneeb-mashhood/MnB_AdjustableBandit[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]nexusmods.com/mountandblade2bannerlord/mods/10012[/url]
+[*]Guide: [url=https://muneeb-mashhood.github.io/MnB_AdjustableBandit/]muneeb-mashhood.github.io/MnB_AdjustableBandit[/url]
+[/list]
+
+[b]Original mod by [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url][/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2896450980]steamcommunity.com/sharedfiles/filedetails/?id=2896450980[/url]
+[*]GitHub: [url=https://github.com/XT-0xFF/MBAdjustableBandits]github.com/XT-0xFF/MBAdjustableBandits[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6599]nexusmods.com/mountandblade2bannerlord/mods/6599[/url]
+[/list]
+
+[b]My other mod: Adjustable Leveling[/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3665042349]steamcommunity.com/sharedfiles/filedetails/?id=3665042349[/url]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableLeveling]github.com/muneeb-mashhood/MnB_AdjustableLeveling[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10043]nexusmods.com/mountandblade2bannerlord/mods/10043[/url]
+[/list]
+
+[size=4][b]Credits[/b][/size]
+[list]
+[*][b][url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url] (XT-0xFF on GitHub):[/b] original mod, design and code.
+[*][b]Me:[/b] update to the current game version, War Sails and overhaul support, and ongoing maintenance.
+[/list]
+
+[size=4][b]Disclaimer[/b][/size]
+I do not own the original mod. All credit for the foundation of this project goes to the original creator, [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url]. This version is continued with the author's permission, to keep the mod working with the latest game version.
+
+[size=4][b]Feedback[/b][/size]
+Suggestions, ideas and bug reports are welcome. Enjoy shaping your world exactly the way you want it!

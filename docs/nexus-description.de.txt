@@ -1,0 +1,124 @@
+[center][size=6][b]Adjustable Bandits[/b][/size][/center]
+Lege fest, wie viele Banditentrupps über die Karte ziehen, wie groß sie sind und wie sich Verstecke verhalten.
+
+[b]Jede Einstellung beginnt mit dem Wert des Spiels.[/b] Nach der Installation ändert sich nichts, bis du einen Regler bewegst.
+
+Für Bannerlord 1.5.7. Funktioniert mit War Sails, TAOM und The Old Realms.
+
+[b]Ausführliche Anleitung mit Berechnungen und Diagramm (englisch):[/b] [url=https://muneeb-mashhood.github.io/MnB_AdjustableBandit/]muneeb-mashhood.github.io/MnB_AdjustableBandit[/url]
+
+[line]
+
+[size=4][b]Voraussetzungen[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url]
+[*][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu v5[/url]
+[/list]
+Ladereihenfolge: unter War Sails und unter jeder Overhaul-Mod.
+
+[size=4][b]Erste Schritte[/b][/size]
+[list=1]
+[*]Installiere diese Mod und die beiden Voraussetzungen.
+[*]Öffne im Spiel Optionen > Mod-Optionen > Adjustable Bandits.
+[*]Ändere, was du möchtest, und bestätige. Kein Neustart nötig.
+[/list]
+Die Einstellungen gelten für Trupps, die ab dann erscheinen. Vorhandene Trupps behalten ihre Größe, und es werden nie Trupps gelöscht, um ein Maximum einzuhalten.
+
+[line]
+
+[size=4][b]Pro Fraktion[/b][/size]
+Plünderer, Deserteure, Wüsten-, Steppen-, Wald- und Gebirgsbanditen, Seeräuber und Piraten haben je einen eigenen Block. Banditenfraktionen einer Overhaul-Mod nutzen die Werte für "andere Banditen".
+[list]
+[*][b]Truppgrößen-Multiplikator:[/b] Größe neu erscheinender Trupps. 1,00 ist die Größe des Spiels, 2,00 verdoppelt sie.
+[*][b]Minimale Anzahl an Trupps:[/b] die Mod hält mindestens so viele auf der Karte. Gilt für Plünderer und für Fraktionen mit Verstecken.
+[*][b]Maximale Anzahl an Trupps:[/b] darüber erscheinen keine neuen Trupps mehr.
+[*][b]Plünderer / Banditen: Auffüllrate bis zum Minimum:[/b] wie schnell die Lücke zum Minimum geschlossen wird (Standard 7 % und 10 %).
+[*][b]Banditen Truppgrößenlimit:[/b] ab dieser Größe werden Banditentrupps langsamer. Es begrenzt die Größe nicht.
+[/list]
+
+[size=4][b]So funktioniert das Minimum[/b][/size]
+Jede Nachtstunde (22:00 bis 02:00): [b]neue Trupps = (Minimum - Trupps auf der Karte) x Auffüllrate[/b]
+
+Die Trupps erzeugt das Spiel selbst, sie erhalten also normales Gold, Nahrung und Befehle.
+[list]
+[*][b]Auffüllrate | Geschlossene Lücke pro Nacht[/b]
+[*][b]7 %:[/b] 25 %
+[*][b]16 %:[/b] 50 %
+[*][b]44 %:[/b] 90 %
+[*][b]100 %:[/b] alles, in der ersten Stunde
+[/list]
+Für mehr Plünderer, als das Spiel erzeugt, erhöhe das Minimum. Das Maximum ist nur eine Obergrenze: das Spiel selbst erzeugt höchstens 7 Plünderertrupps pro bevölkertem Versteck.
+
+[size=4][b]Verstecke[/b][/size]
+[list]
+[*][b]Anfängliche / Maximale Anzahl an Verstecken pro Fraktion:[/b] 7 und 9 (8 und 10 mit War Sails).
+[*][b]Mindestanzahl an Trupps um Versteck zu bevölkern:[/b] 2.
+[*][b]Maximale Anzahl an Trupps in / um Verstecke:[/b] 3 und 3.
+[*][b]Maximale Anzahl an Truppen im Versteck-Kampf / Boss-Kampf - Faktor:[/b] multipliziert die Obergrenzen des Spiels (22 bis 33 und 6 bis 11 Banditen). 0 entfernt die Obergrenze.
+[*][b]Spawn-Anteil im Versteck-Kampf:[/b] 80 %. Der Rest wartet beim Boss.
+[*][b]Mindestanzahl an Banditen Truppen in Versteck-Missionen:[/b] 10.
+[*][b]Maximale Anzahl an Spieler Truppen in Schleich- / Angriffsmission:[/b] 40 und 15, plus Bonus durch Vorteile.
+[/list]
+
+[size=4][b]Aktionen[/b][/size]
+[list]
+[*][b]Truppdetails anzeigen:[/b] Anzahl und Größe der Trupps pro Fraktion sowie die Werte des Spiels neben den wirksamen Werten.
+[*][b]Einstellungen aus defaults-JSON zurücksetzen:[/b] zurück zu den Werten der Standarddatei der Mod, die du für dein eigenes Preset bearbeiten kannst.
+[*][b]Entferne alle Banditen-Trupps / Verstecke:[/b] mit Bestätigung.
+[*][b]Protokollierung aktivieren[/b] zur Fehlersuche.
+[/list]
+
+[line]
+
+[size=4][b]Beispiele[/b][/size]
+[list]
+[*][b]Sanfterer Spielbeginn:[/b] Plünderer Truppgrößen-Multiplikator 0,50, maximal 100 Plünderertrupps.
+[*][b]Gefährliche Welt:[/b] Multiplikatoren 2,00, Plünderer-Minimum 250 bei Maximum 300, Auffüllraten 30 %, Truppgrößenlimit 40.
+[*][b]Größere Versteck-Kämpfe:[/b] Faktor Versteck-Kampf 2,5, Boss-Kampf 2,0, Spielertruppen 60 / 30.
+[/list]
+
+[size=4][b]Kompatibilität[/b][/size]
+[list]
+[*][b]War Sails:[/b] unterstützt, mit eigenen Standardwerten und Einstellungen für Seeräuber und Piraten.
+[*][b]TAOM, The Old Realms, andere Overhauls:[/b] die Mod arbeitet auf den geladenen Banditenregeln. Deine Zahlen ersetzen die der Overhaul-Mod; "Truppdetails anzeigen" zeigt beide.
+[*][b]Kreaturengruppen[/b] einer Overhaul-Mod nutzen nur den Größen-Multiplikator.
+[*]Kann einer laufenden Kampagne hinzugefügt werden. Einstellungen aus 1.x und 2.0 werden nicht übernommen.
+[/list]
+Sprachen: Englisch, Deutsch, vereinfachtes Chinesisch.
+
+[line]
+
+[size=4][b]Links[/b][/size]
+[b]Diese Mod[/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3663333289]steamcommunity.com/sharedfiles/filedetails/?id=3663333289[/url]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableBandit]github.com/muneeb-mashhood/MnB_AdjustableBandit[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10012]nexusmods.com/mountandblade2bannerlord/mods/10012[/url]
+[*]Anleitung: [url=https://muneeb-mashhood.github.io/MnB_AdjustableBandit/]muneeb-mashhood.github.io/MnB_AdjustableBandit[/url]
+[/list]
+
+[b]Original-Mod von [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url][/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2896450980]steamcommunity.com/sharedfiles/filedetails/?id=2896450980[/url]
+[*]GitHub: [url=https://github.com/XT-0xFF/MBAdjustableBandits]github.com/XT-0xFF/MBAdjustableBandits[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/6599]nexusmods.com/mountandblade2bannerlord/mods/6599[/url]
+[/list]
+
+[b]Meine andere Mod: Adjustable Leveling[/b]
+[list]
+[*]Steam Workshop: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3665042349]steamcommunity.com/sharedfiles/filedetails/?id=3665042349[/url]
+[*]GitHub: [url=https://github.com/muneeb-mashhood/MnB_AdjustableLeveling]github.com/muneeb-mashhood/MnB_AdjustableLeveling[/url]
+[*]Nexus Mods: [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/10043]nexusmods.com/mountandblade2bannerlord/mods/10043[/url]
+[/list]
+
+[size=4][b]Credits[/b][/size]
+[list]
+[*][b][url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url] (XT-0xFF auf GitHub):[/b] Original-Mod, Design und Code.
+[*][b]Ich:[/b] Anpassung an die aktuelle Spielversion, Unterstützung für War Sails und Overhauls, laufende Pflege.
+[/list]
+
+[size=4][b]Hinweis[/b][/size]
+Die Original-Mod gehört nicht mir. Alle Anerkennung für die Grundlage dieses Projekts gebührt dem ursprünglichen Ersteller, [url=https://steamcommunity.com/profiles/76561197969125530]Syrus[/url]. Diese Version wird mit Erlaubnis des Autors fortgeführt, damit die Mod mit der aktuellen Spielversion funktioniert.
+
+[size=4][b]Feedback[/b][/size]
+Vorschläge, Ideen und Fehlerberichte sind willkommen. Viel Spaß dabei, deine Welt genau so zu gestalten, wie du sie haben möchtest!
